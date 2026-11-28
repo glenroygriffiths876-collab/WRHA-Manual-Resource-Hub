@@ -82,6 +82,14 @@ roleSearch.value='';roleSearch.dispatchEvent(new w.Event('input',{bubbles:true})
 assert(w.WRHA_DATA.manuals.some(x=>x.id==='mofps-civil-establishment-2026'));
 roleSearch.value='Data Protection Officer';roleSearch.dispatchEvent(new w.Event('input',{bubbles:true}));
 assert(d.getElementById('rolesGrid').textContent.includes('Data Protection Officer'));
+// WRHA branding: SRHA reference PDFs must not be linked in public role details.
+roleSearch.value='Regional Dental Surgeon';roleSearch.dispatchEvent(new w.Event('input',{bubbles:true}));
+assert(d.getElementById('rolesGrid').textContent.includes('Regional Dental Surgeon'));
+click('#rolesGrid [data-role-id]');
+assert(d.getElementById('roleDetailBody').textContent.includes('Dental Public Health'));
+assert(!d.getElementById('roleDetailBody').innerHTML.includes('srha.gov.jm'));
+click('#closeRole');
+
 assert(!d.getElementById('rolesGrid').textContent.includes('General overview — title not verified'));
 click('[data-view="training"]');assert(d.querySelectorAll('[data-page="training"] .training-card').length===2);
 assert(d.querySelectorAll('.social-buttons a').length===4);
