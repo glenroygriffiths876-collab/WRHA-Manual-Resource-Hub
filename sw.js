@@ -3,7 +3,7 @@
  * feedback, and no MOHW/MOFPS-hosted PDFs. External documents need internet.
  */
 'use strict';
-const VERSION='wrha-public-shell-2026-11-28-reader-3';
+const VERSION='wrha-public-shell-2026-11-28-accessibility-4';
 const CORE=[
  './','./index.html',
  './styles.css','./enhance.css','./viewer.css','./landing-premium.css','./roles-evidence.css',
@@ -25,7 +25,7 @@ function withinScope(url){
 }
 self.addEventListener('install',event=>{
  event.waitUntil(caches.open(VERSION)
-  .then(cache=>cache.addAll(CORE))
+  .then(cache=>Promise.allSettled(CORE.map(async path=>{const response=await fetch(new URL(path,self.registration.scope),{cache:'reload'});if(response.ok)await cache.put(new URL(path,self.registration.scope),response)})))
   .then(()=>self.skipWaiting()));
 });
 self.addEventListener('activate',event=>{
