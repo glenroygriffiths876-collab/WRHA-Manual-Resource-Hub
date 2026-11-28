@@ -41,9 +41,9 @@ requireCheck(fs.existsSync('assets/mohw-logo.png'),'Supplied MOHW logo not found
 requireCheck(ids.has('pdfBlocked')&&ids.has('pdfRetryInline')&&ids.has('pdfStatus'),'Reader failure/status region missing');
 requireCheck(read('viewer.js').includes('function restrictedFallback('),'Restricted access fallback missing');
 const utilities=read('hub-utilities.js');
-requireCheck(utilities.includes("WHATSAPP_NUMBER='18765029756'"),'Feedback issue reporting must use +1 876 502 9756');
+requireCheck(utilities.includes("const SUPPORT_EMAIL='beginningconcepts.org@gmail.com'"),'Feedback and issue reporting must use Beginning Concepts support email');
 requireCheck(utilities.includes("https://glenroygriffiths876-collab.github.io/WRHA-Manual-Resource-Hub/#home"),'Share must use canonical #home URL');
-for(const feature of ['hubFeedbackFab','hubIssueFab','hubShareFab','hubFeedbackDialog','hubShareDialog','hubPdfReportIssue','hubQrImage','hubWhatsAppFallback'])requireCheck(ids.has(feature),'Missing support/share UI id '+feature);
+for(const feature of ['hubFeedbackFab','hubIssueFab','hubShareFab','hubFeedbackDialog','hubShareDialog','hubPdfReportIssue','hubQrImage'])requireCheck(ids.has(feature),'Missing support/share UI id '+feature);
 requireCheck(html.includes('assets/wrha-hub-share-qr.svg'),'Locally hosted QR image not linked');
 requireCheck(read('assets/wrha-hub-share-qr.svg').includes('<svg'),'Local QR asset not SVG');
 requireCheck(read('hub-utilities.css').includes('@media print'),'Support buttons must be hidden in print');
