@@ -90,7 +90,7 @@ assert(d.querySelectorAll('.social-buttons a').length===4);
 assert(d.querySelector('.mohw-logo-link img')?.getAttribute('src')==='./assets/mohw-logo.png');
 assert(w.WRHA_DATA.roleEvidenceCounts.rha>=75);
 const pdfBtn=d.querySelector('#manualGrid [data-read]');assert(pdfBtn,'Missing manual reader action');pdfBtn.click();assert(d.getElementById('pdfDialog').hasAttribute('open'),'Manual must open in-app dialog');d.getElementById('closePdf').click();
-// Replicate WAPS feedback: typed comment + page/browser diagnostics become a WhatsApp draft.
+// Verify email-based feedback and issue reporting.
 click('[data-view="manuals"]');
 click('#hubFeedbackFab');
 assert(d.querySelector('#hubFeedbackDialog[open]'),'Feedback dialog must open');
@@ -98,12 +98,9 @@ assert.equal(d.getElementById('hubFeedbackScreen').textContent,'Manual Library')
 const feedbackText=d.getElementById('hubFeedbackMessage');
 feedbackText.value='The manual categories are helpful.';
 d.getElementById('hubFeedbackForm').dispatchEvent(new w.Event('submit',{bubbles:true,cancelable:true}));
-const firstLink=d.getElementById('hubWhatsAppFallback').href;
-assert(firstLink.startsWith('https://wa.me/18765029756?text='),'Wrong WhatsApp number');
-const firstMessage=new URL(firstLink).searchParams.get('text');
-assert(firstMessage.includes('WRHA RESOURCE HUB — PAGE FEEDBACK'));
-assert(firstMessage.includes('Manual Library'));
-assert(firstMessage.includes('The manual categories are helpful.'));
+const firstLink=d.getElementById('hubEmailFallback').href;
+assert(firstLink.startsWith('mailto:beginningconcepts.org@gmail.com?'),'Wrong support email');
+assert(decodeURIComponent(firstLink).includes('The manual categories are helpful.'));
 assert(!d.getElementById('hubFeedbackResult').hidden);
 click('#hubFeedbackDialog [data-hub-close]');
 click('#hubIssueFab');
@@ -111,10 +108,9 @@ assert(d.querySelector('#hubFeedbackDialog[open]'),'Issue form must open');
 assert.equal(d.getElementById('hubFeedbackType').value,'Something broke or did not work');
 d.getElementById('hubFeedbackMessage').value='The PDF did not render.';
 d.getElementById('hubFeedbackForm').dispatchEvent(new w.Event('submit',{bubbles:true,cancelable:true}));
-const issueLink=d.getElementById('hubWhatsAppFallback').href;
-assert.equal(new URL(issueLink).hostname,'wa.me');
-assert(new URL(issueLink).searchParams.get('text').includes('ISSUE REPORT'));
-assert(new URL(issueLink).searchParams.get('text').includes('The PDF did not render.'));
+const issueLink=d.getElementById('hubEmailFallback').href;
+assert(issueLink.startsWith('mailto:beginningconcepts.org@gmail.com?'));
+assert(decodeURIComponent(issueLink).includes('The PDF did not render.'));
 click('#hubFeedbackDialog [data-hub-close]');
 const pdfForIssue=d.querySelector('#manualGrid [data-read]');pdfForIssue.click();
 assert(d.getElementById('pdfDialog').hasAttribute('open'));
