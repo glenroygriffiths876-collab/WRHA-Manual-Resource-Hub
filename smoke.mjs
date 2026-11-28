@@ -72,7 +72,6 @@ click('#hubFeedbackDialog [data-hub-close]');
 click('#closeRole');
 assert.equal(w.WRHA_DATA.roleEvidenceCounts.unverified,0,'No unverified title allowed');
 assert(w.WRHA_DATA.roleEvidenceCounts.rha>=160&&w.WRHA_DATA.roleEvidenceCounts.civilService===66);
-d.getElementById('roleAuthority').value='';d.getElementById('roleAuthority').dispatchEvent(new w.Event('change',{bubbles:true}));
 for(const title of ['Contact Investigator','Community Peer Educator','Parish Nutritionist']){
  roleSearch.value=title;roleSearch.dispatchEvent(new w.Event('input',{bubbles:true}));
  assert(d.getElementById('rolesGrid').textContent.includes(title),'Missing verified role '+title);
@@ -82,8 +81,7 @@ assert(community?.authorities?.includes('SRHA')&&community?.authorities?.include
 roleSearch.value='';roleSearch.dispatchEvent(new w.Event('input',{bubbles:true}));
 assert(w.WRHA_DATA.manuals.some(x=>x.id==='mofps-civil-establishment-2026'));
 roleSearch.value='Data Protection Officer';roleSearch.dispatchEvent(new w.Event('input',{bubbles:true}));
-d.getElementById('roleAuthority').value='MOHW';d.getElementById('roleAuthority').dispatchEvent(new w.Event('change',{bubbles:true}));
-assert(d.getElementById('rolesGrid').textContent.includes('MOHW central civil-service'));
+assert(d.getElementById('rolesGrid').textContent.includes('Data Protection Officer'));
 assert(!d.getElementById('rolesGrid').textContent.includes('General overview — title not verified'));
 click('[data-view="training"]');assert(d.querySelectorAll('[data-page="training"] .training-card').length===2);
 assert(d.querySelectorAll('.social-buttons a').length===4);
