@@ -215,7 +215,7 @@ $('roleSummaryStrip').innerHTML='<div><strong>'+rhaCount+'</strong><span>RHA tit
 function verificationLabel(r){return r.verificationTier==='C'?'2026 Civil Service Order — Ministry post':'Official RHA title — document verified';}
 function verificationBadge(r){return '';}
 function makeSourceLink(r){
- return (r.source||[]).filter(e=>!(/srha\.gov\.jm/i.test(e.url||'')||e.authority==='SRHA')).map(e=>{
+ return (r.source||[]).filter(e=>!(/(?:^|\.)srha\.gov\.jm|(?:^|\.)nerha\.gov\.jm|(?:^|\.)serha\.gov\.jm/i.test((()=>{try{return new URL(e.url).hostname}catch(_){return ''}})())||/^(SRHA|NERHA|SERHA)$/i.test(e.authority||''))).map(e=>{
   const meta=[e.authority,e.kind,e.grade?'Code '+e.grade:null,e.physicalPage?'PDF page '+e.physicalPage:null,e.sourceDate||null].filter(Boolean).join(' · ');
   return '<a class="role-source-link" href="'+esc(e.url)+'" target="_blank" rel="noopener"><strong>'+esc(e.sourceTitle||r.title)+'</strong><span>'+esc(meta)+' · Open primary government source ↗</span></a>';
  }).join('');
@@ -244,11 +244,11 @@ function openRole(r){
 }
 function filterRoles(){
  const q=$('roleSearch').value.trim().toLowerCase(),grp=$('roleGroup').value,tier=$('roleVerification').value;
- const matches=roleRows.filter(r=>(!grp||r.group===grp)&&(!tier||r.verificationTier===tier)&&(!q||[r.title,r.classification,r.group,r.authority,r.verificationLabel,...(r.authorities||[])].join(' ').toLowerCase().includes(q)));
+ const matches=roleRows.filter(r=>(!grp||r.group===grp)&&(!tier||r.verificationTier===tier)&&(!q||[r.title,r.classification,r.group,r.verificationLabel].join(' ').toLowerCase().includes(q)));
  $('roleCount').textContent=matches.length+' healthcare positions'+(q?' matching your search':'');
  $('rolesGrid').innerHTML=matches.slice(0,roleLimit).map(r=>{
   const id='verified-role-'+(roleRows.indexOf(r)+1);
-  return '<article class="role-card"><span>'+esc(r.icon)+' '+esc(r.group)+'</span><div class="role-card-heading">'+verificationBadge(r)+(r.classification?'<span class="role-grade">'+esc(r.classification)+'</span>':'')+'</div><h3>'+esc(r.title)+'</h3><p>'+esc(r.documentedResponsibilities||'View duties, qualifications and source documents.')+'</p><button type="button" data-role-id="'+esc(id)+'" class="role-details-btn">View role details ↗</button></article>';
+  return '<article class="role-card"><span>'+esc(r.icon)+' '+esc(r.group)+'</span><div class="role-card-heading">'+verificationBadge(r)+(r.classification?'<span class="role-grade">'+esc(r.classification)+'</span>':'')+'</div><h3>'+esc(r.title)+'</h3><p>'+esc(r.documentedResponsibilities||'View duties and qualifications.')+'</p><button type="button" data-role-id="'+esc(id)+'" class="role-details-btn">View role details ↗</button></article>';
  }).join('')||'<div class="empty-state">No verified positions match the current filters.</div>';
  $('rolesGrid').querySelectorAll('[data-role-id]').forEach(button=>button.addEventListener('click',()=>openRole(roleById.get(button.dataset.roleId))));
  $('moreRoles').hidden=matches.length<=roleLimit;
