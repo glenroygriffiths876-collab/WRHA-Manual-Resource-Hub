@@ -1,7 +1,7 @@
 // Reproducible full-catalogue edition audit. No unverified supersession claims.
 import fs from 'node:fs';import vm from 'node:vm';
 const window={};const context=vm.createContext({window});
-for(const file of ['data.js','catalog-extra.js','document-overrides.js','establishment-resource.js','deep-manual-sources.js','current-editions.js'])vm.runInContext(fs.readFileSync(file,'utf8'),context,{filename:file});
+for(const file of ['data.js','catalog-extra.js','document-overrides.js','establishment-resource.js','deep-manual-sources.js','catalog-deep-audit-20261117.js','current-editions.js'])vm.runInContext(fs.readFileSync(file,'utf8'),context,{filename:file});
 const D=window.WRHA_DATA,removed=window.WRHA_CURRENT_EDITION_POLICY?.removed||[];
 const supersessions=JSON.parse(fs.readFileSync('audits/confirmed-supersessions.json','utf8')).relationships;
 for(const relation of supersessions){if(D.manuals.some(x=>x.id===relation.olderId))throw new Error('Superseded manual remains public: '+relation.olderId);if(!D.manuals.some(x=>x.id===relation.currentId))throw new Error('Current replacement missing: '+relation.currentId)}
