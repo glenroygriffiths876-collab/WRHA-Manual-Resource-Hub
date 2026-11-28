@@ -7,6 +7,14 @@ const SHARE_URL='https://glenroygriffiths876-collab.github.io/WRHA-Manual-Resour
 const SUPPORT_EMAIL='beginningconcepts.org@gmail.com';
 const $=id=>document.getElementById(id);
 const feedback=$('hubFeedbackDialog'),share=$('hubShareDialog');
+const actionsToggle=$('hubActionsToggle'),actionsMenu=$('hubSupportMenu');
+function setActionsOpen(open){if(!actionsToggle||!actionsMenu)return;actionsMenu.hidden=!open;actionsToggle.setAttribute('aria-expanded',String(open));actionsToggle.setAttribute('aria-label',open?'Close support and sharing options':'Open support and sharing options')}
+actionsToggle?.addEventListener('click',()=>setActionsOpen(actionsMenu.hidden));
+actionsMenu?.addEventListener('click',e=>{if(e.target.closest('button'))setActionsOpen(false)});
+document.addEventListener('pointerdown',e=>{if(!e.target.closest('.hub-quick-actions'))setActionsOpen(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&actionsMenu&&!actionsMenu.hidden){setActionsOpen(false);actionsToggle.focus()}});
+window.addEventListener('hashchange',()=>setActionsOpen(false));
+
 if(!feedback||!share)return;
 const pageNames={home:'Overview',manuals:'Manual Library',legislation:'Health Legislation',facilities:'Health Centres',training:'Training Academy',roles:'Verified Healthcare Positions',about:'About the Hub'};
 const feedbackTypes=['Suggestion / new idea','Content correction','Missing manual or legislation','Health-centre information correction','Accessibility or readability','Something could be easier to use','Other feedback'];
