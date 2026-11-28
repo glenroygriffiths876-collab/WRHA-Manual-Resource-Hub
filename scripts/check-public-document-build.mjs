@@ -32,6 +32,12 @@ for(const d of catalogue){const route=runtime.WRHA_READER_SOURCES?.localRoute(d)
 const peer=catalogue.find(d=>/Peer Approval Signature Form/.test(d.title));
 if(!peer||peer.url!=='https://www.moh.gov.jm/wp-content/uploads/2026/03/Peer-Approval-Signature-Form-Medical-Staff.pdf')errors.push('Official peer signature source missing or changed');
 const report={total:catalogue.length,manuals:catalogue.filter(d=>d.kind==='manual').length,legislation:catalogue.filter(d=>d.kind==='legislation').length,manifestRecords:Object.keys(library).length,unresolved:pending.length,records:pending};
+const manualEntries=catalogue.filter(d=>d.kind==='manual');
+const localManuals=manualEntries.filter(d=>!!runtime.WRHA_READER_SOURCES?.localRoute(d));
+const unresolvedManuals=manualEntries.filter(d=>!runtime.WRHA_READER_SOURCES?.localRoute(d)).map(d=>({id:d.id,title:d.title,source:d.sourceUrl||d.url,year:d.year||null}));
+const manualDeliveryAudit={total:manualEntries.length,locallyHosted:localManuals.length,notLocallyHosted:unresolvedManuals.length,coveragePercent:manualEntries.length?Math.round(localManuals.length/manualEntries.length*1000)/10:100,unresolved:unresolvedManuals,note:'Local-route presence only. Individual PDF page rendering and edition currency require separate checks.'};
+fs.writeFileSync('manual-delivery-audit.json',JSON.stringify(manualDeliveryAudit,null,2)+'\n');
+console.log('Manual local hosting:',localManuals.length,'/',manualEntries.length,'; external or unresolved:',unresolvedManuals.length);
 fs.writeFileSync('document-recovery-report.json',JSON.stringify(report,null,2)+'\n');
 console.log(JSON.stringify({...report,records:undefined},null,2));
 if(process.env.CHECK_NEW_LOCAL_LIBRARY==='1'){
