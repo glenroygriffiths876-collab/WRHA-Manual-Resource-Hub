@@ -3,7 +3,7 @@
  * feedback, and no MOHW/MOFPS-hosted PDFs. External documents need internet.
  */
 'use strict';
-const VERSION='wrha-public-shell-2026-11-28-approved-ui-1';
+const VERSION='wrha-public-shell-2026-11-28-reader-3';
 const CORE=[
  './','./index.html',
  './styles.css','./enhance.css','./viewer.css','./landing-premium.css','./roles-evidence.css',
@@ -45,7 +45,7 @@ self.addEventListener('fetch',event=>{
  event.respondWith((async()=>{
   const cache=await caches.open(VERSION);
   try{
-   const response=await fetch(req); // Fresh content wins; stale shell used only offline.
+   const response=await fetch(req,{cache:'no-cache'}); // Fresh content wins; stale shell used only offline.
    if(response.ok&&response.type==='basic')await cache.put(req,response.clone());
    return response;
   }catch(error){
