@@ -1,8 +1,15 @@
 import json, pathlib, subprocess, re, tempfile
 root=pathlib.Path('_site')
 manifest=json.loads((root/'document-library-manifest.js').read_text().split('Object.freeze(',1)[1].rsplit(')',1)[0])
-entries=[]; unreadable=[]; missing=[]; seen=set(); coverage=[]
+# Skip confirmed superseded documents in the public search index.
+policy=(root/'current-editions.js').read_text()
+match=re.search(r'const excluded=new Set\(\[([^\]]+)\]\)',policy)
+excluded=set(re.findall(r"'([^']+)'",match.group(1))) if match else set()
+entries=[]; unreadable=[]; missing=[]; seen=set(); coverage=[]; skipped=[]
+
 for id,meta in manifest.items():
+    if id in excluded:
+        skipped.append(id); continue
     path=root/meta['path']
     if not path.is_file():
         missing.append(id); continue
@@ -33,6 +40,6 @@ for id,meta in manifest.items():
         coverage.append(dict(id=id,passages=count,pages=len(pages),ocr_pages=ocr_pages,low_text_pages=failed_pages))
         if not count: unreadable.append(id)
     except Exception: unreadable.append(id)
-(root/'gia-index.json').write_text(json.dumps(dict(entries=entries,unreadable=unreadable,missing=missing,coverage=coverage),ensure_ascii=False))
+(root/'gia-index.json').write_text(json.dumps(dict(entries=entries,unreadable=unreadable,missing=missing,coverage=coverage,excluded_superseded=skipped),ensure_ascii=False))
 assert all(e['page']>0 and e['id'] in manifest for e in entries)
 print(f'Gia: {len(entries)} passages; {len(unreadable)} unreadable documents')
