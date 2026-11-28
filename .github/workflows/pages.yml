@@ -20,7 +20,8 @@ jobs:
         with:
           node-version: '22'
       - name: Generate full manual edition audit
-        run: node scripts/audit-manual-editions.mjs
+        run: node scripts/audit-facilities.mjs
+          node scripts/audit-manual-editions.mjs
       - name: Upload edition audit register
         if: always()
         uses: actions/upload-artifact@v4
