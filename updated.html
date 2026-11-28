@@ -1,0 +1,358 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0750a6">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="WRHA Hub">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="description" content="Western Regional Health Authority Manual & Resource Hub. Browse official MOHW manuals, health-centre directories, healthcare roles and professional training.">
+<meta property="og:title" content="WRHA Manual & Resource Hub">
+<meta property="og:description" content="Trusted knowledge. Better practice. Stronger healthcare.">
+<title>WRHA Manual & Resource Hub | Western Regional Health Authority</title>
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="./assets/app-icons/wrha-icon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="./assets/app-icons/wrha-icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="./assets/app-icons/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./styles.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+<link rel="stylesheet" href="./enhance.css?v=mobile-readable-2">
+<link rel="stylesheet" href="./viewer.css?v=local-library-6">
+<link rel="stylesheet" href="./landing-premium.css?v=3">
+<link rel="stylesheet" href="./roles-evidence.css">
+<link rel="stylesheet" href="./hub-utilities.css?v=compact-menu-3">
+<link rel="stylesheet" href="./pwa-install.css">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" crossorigin="anonymous"></script>
+<script defer src="./data-hospitals-v5.js"></script>
+<script defer src="./catalog-extra.js"></script>
+<script defer src="./document-overrides.js"></script>
+<script defer src="./establishment-resource.js"></script>
+<script defer src="./deep-manual-sources.js"></script>
+<script defer src="./verified-role-public.js"></script>
+<script defer src="./deep-rha-job-evidence.js"></script>
+<script defer src="./srha-verified-positions.js"></script>
+<script defer src="./srha-role-qualifications.js"></script>
+<script defer src="./cross-region-role-consolidation.js"></script>
+<script defer src="./wrha-advertisement-role-evidence.js"></script>
+<script defer src="./role-function-overviews.js"></script>
+<script defer src="./delivery-config.js?v=1"></script>
+  <script defer src="./reader-sources.js?v=legal-sources-1"></script>
+<script src="./catalog-deep-audit-20261117.js?v=1" defer></script>
+  <script defer src="./legal-source-routes.js?v=2"></script>
+  <script defer src="./document-library-manifest.js?v=6"></script>
+  <script defer src="./stable-document-routes.js?v=6"></script>
+  <script defer src="./reader-availability.js?v=local-library-6"></script>
+<script defer src="./viewer.js?v=english-only-1"></script>
+<script defer src="./current-editions.js?v=1"></script>
+<script defer src="./app-hospitals-v6.js"></script>
+<script defer src="./hub-utilities.js?v=compact-menu-3"></script>
+<script defer src="./pwa-install.js?v=wellbeing-stable-10"></script>
+<style>.local-recovery-register{margin:18px 0;padding:14px 16px;border:1px solid #b7c5cc;border-radius:10px;font-size:.9rem}.local-recovery-register summary{cursor:pointer;font-weight:600}.local-recovery-register li{margin:.4rem 0}.local-recovery-register[hidden]{display:none}</style>
+<style id="bc-credit-style">
+.bc-hub-credit{pointer-events:auto;display:inline-flex;align-items:center;justify-content:center;gap:5px;flex:0 0 auto;min-height:44px;padding:4px 9px;background:#fff;color:#102b40;border:1px solid #d8c49d;border-radius:14px;box-shadow:0 5px 18px #102b4020;text-decoration:none;font:700 10px/1.15 "DM Sans",sans-serif}
+.bc-hub-credit img{width:30px;height:30px;object-fit:contain}
+.bc-hub-credit small{display:block;font-size:9px;font-weight:500}
+.bc-hub-credit:focus-visible{outline:3px solid #eea22c;outline-offset:3px}
+@media(max-width:740px){.bc-hub-credit{padding:4px 6px;min-width:44px;gap:3px;font-size:9px;line-height:1.1}.bc-hub-credit img{width:24px;height:24px}.bc-hub-credit span{display:block;max-width:68px}.bc-hub-credit small{font-size:8px}}
+@media(max-width:350px){.bc-hub-credit{position:absolute;bottom:60px;left:0}}
+@media(max-width:280px){.bc-hub-credit{position:absolute;bottom:60px;left:0}}
+</style>
+
+<style id="wrha-mobile-map-only">
+@media(max-width:840px){
+.map-panel #facilityMap .parish-badge{font-size:10px!important;line-height:1!important;min-height:24px!important;min-width:0!important;padding:3px 4px!important;gap:2px!important;border-width:1px!important;box-shadow:0 2px 5px #164c3940!important;letter-spacing:0!important}
+.map-panel #facilityMap .parish-badge span{font-size:inherit!important;line-height:1!important}
+.map-panel #facilityMap .parish-badge .count{font-size:9px!important;min-width:14px!important;height:14px!important;padding:1px 2px!important}
+.map-panel #facilityMap .parish-badge:hover,.map-panel #facilityMap .parish-badge:focus-visible{transform:translate(-50%,-50%)!important}
+.map-panel #facilityMap .parish-badge.selected{outline-width:2px!important}
+}
+</style>
+<style>@media(max-width:840px){html body .map-panel #facilityMap button.parish-badge{font-size:9px!important;min-height:20px!important;padding:2px 3px!important;gap:2px!important;max-width:43px!important;box-shadow:none!important}html body .map-panel #facilityMap button.parish-badge span{font-size:9px!important;padding:0!important}html body .map-panel #facilityMap button.parish-badge .count{min-width:12px!important;height:12px!important;font-size:8px!important}html body .map-panel #facilityMap button.parish-badge span[title="Hospitals"]{display:none!important}}</style></head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<div id="hubOfflineBanner" class="hub-offline-banner" role="status" aria-live="polite" hidden>You are offline. Saved hub pages may still open, but official PDF documents and other external resources require internet access.</div>
+<div class="app-shell">
+<header class="topbar">
+  <a href="#home" class="brand" aria-label="WRHA Manual and Resource Hub, home" data-view="home">
+    <img class="brand-logo" src="./assets/wrha-logo-hd.svg" onerror="this.onerror=null;this.src='./assets/wrha-logo-original.svg'" alt="Western Regional Health Authority logo">
+    <span class="brand-title"><strong>Manual & Resource Hub</strong><small>Western Regional Health Authority</small></span>
+  </a>
+  <div class="top-actions"><span class="live-dot" aria-hidden="true"></span><span class="official-label">Public resource library</span><a class="top-site" href="https://www.wrha.gov.jm/" target="_blank" rel="noopener">WRHA website ↗</a><button id="wrhaAccessGear" type="button" aria-label="Accessibility settings" aria-haspopup="dialog" title="Accessibility settings"><span aria-hidden="true">⚙</span></button><button class="mobile-menu" id="menuBtn" aria-label="Open navigation" aria-expanded="false">☰</button></div>
+</header>
+<aside class="sidebar" id="sidebar" aria-label="Main navigation">
+<div class="side-caption">RESOURCE CENTRE</div>
+<nav id="primaryNav">
+<button type="button" data-view="home" class="nav-button active"><span>⌂</span> Overview</button>
+<button type="button" data-view="manuals" class="nav-button"><span>▤</span> Manual Library</button>
+<button type="button" data-view="legislation" class="nav-button"><span>⚖</span> Health Legislation</button>
+<button type="button" data-view="facilities" class="nav-button"><span>⌖</span> Health Facilities</button>
+<button type="button" data-view="training" class="nav-button"><span>▣</span> Training Academy</button>
+<button type="button" data-view="roles" class="nav-button"><span>♧</span> Roles & Functions</button>
+<button type="button" data-view="about" class="nav-button"><span>ⓘ</span> About the Hub</button>
+<button type="button" id="wrhaBreakOpen" class="nav-button"><span aria-hidden="true">☕</span> Take a Break</button></nav>
+<div class="sidebar-bottom"><div class="side-panel"><div class="side-panel-icon">✦</div><b>Built for better care</b><p>Reliable resources for informed decisions, learning and quality services.</p></div><p class="sideline">Healthy Families Living in<br><strong>Healthy Communities</strong></p></div>
+</aside>
+<main id="main" class="content" tabindex="-1">
+
+<section data-page="home" class="page active">
+ <div class="hero wrha-premium-hero">
+  <div class="wrha-aurora" aria-hidden="true"></div>
+  <div class="wrha-orbit wrha-orbit-one" aria-hidden="true"></div><div class="wrha-orbit wrha-orbit-two" aria-hidden="true"></div>
+  <div class="wrha-hero-content">
+   <div class="wrha-hero-kicker"><span class="wrha-kicker-dot" aria-hidden="true"></span> WESTERN REGIONAL HEALTH AUTHORITY</div>
+   <div class="wrha-hero-emblem"><div class="wrha-emblem-halo" aria-hidden="true"></div><div class="wrha-emblem-plate"><img src="./assets/wrha-logo-hd.svg" onerror="this.onerror=null;this.src='./assets/wrha-logo-original.svg'" alt="Western Regional Health Authority official logo" width="1208" height="628" fetchpriority="high" decoding="async"></div></div>
+   <div class="wrha-hero-label">MANUAL &amp; RESOURCE HUB</div>
+   <h1>Knowledge that strengthens <em>healthcare.</em></h1>
+   <p class="wrha-hero-description">Your gateway to trusted clinical guidance, public health resources, legislation and professional learning.</p>
+   <div class="hero-buttons"><button class="btn btn-white" data-go="manuals">Explore the library <span aria-hidden="true">↗</span></button><button class="btn btn-outline-white" data-go="facilities">Find a health centre <span aria-hidden="true">⌖</span></button></div>
+   <div class="wrha-hero-motto">Healthy Families Living in <strong>Healthy Communities</strong></div>
+  </div>
+ </div>
+ <div class="stats" id="stats"></div>
+ <div class="section-title"><div><span class="eyebrow">QUICK ACCESS</span><h2>Where would you like to begin?</h2><p>Find the information you need with fewer clicks.</p></div></div>
+ <div class="quick-grid"><button class="quick-card" data-go="manuals"><span class="quick-icon blue">▤</span><span><b>Clinical & Public Health Manuals</b><small>Guidelines, field guides, policies and protocols</small></span><span class="quick-arrow">↗</span></button><button class="quick-card" data-go="legislation"><span class="quick-icon rose">⚖</span><span><b>Health Legislation</b><small>Jamaican Acts, regulations and legal instruments</small></span><span class="quick-arrow">↗</span></button><button class="quick-card" data-go="facilities"><span class="quick-icon cyan">⌖</span><span><b>Jamaica Health-Centre Directory</b><small>Explore by parish and regional health authority</small></span><span class="quick-arrow">↗</span></button><button class="quick-card" data-go="training"><span class="quick-icon violet">▣</span><span><b>Training & Learning</b><small>Access our two selected learning platforms</small></span><span class="quick-arrow">↗</span></button><button class="quick-card" data-go="roles"><span class="quick-icon rose">♧</span><span><b>Departments & Roles</b><small>Understand the functions behind healthcare</small></span><span class="quick-arrow">↗</span></button></div>
+ <div class="section-title compact"><div><span class="eyebrow">OFFICIAL GUIDANCE</span><h2>Start reading</h2><p id="featuredReaderNote">Resources that are most likely to open in the interactive reader.</p></div><button class="text-link" data-go="manuals">View full library ↗</button></div><div id="featured" class="manual-grid"></div>
+ <div class="home-note"><div class="note-icon">✓</div><div><strong>National guidance. Regional access.</strong><p>MOHW remains the issuing authority for national clinical publications. This hub helps professionals find and read them in one convenient place.</p></div><a href="https://www.moh.gov.jm/publications/" target="_blank" rel="noopener">MOHW publications ↗</a></div>
+</section>
+<section data-page="manuals" class="page">
+ <div class="page-heading"><div><span class="eyebrow">KNOWLEDGE LIBRARY</span><h1>Manuals, guidelines <em>& protocols</em></h1><p>Browse publicly available MOHW guidelines, manuals and protocols spanning the full health system. Open documents directly in the resource reader.</p></div><span class="page-icon">▤</span></div>
+ 
+ <div class="toolbar"><label class="search-box"><span>⌕</span><input id="manualSearch" type="search" autocomplete="off" placeholder="Search title, topic or category..." aria-label="Search manuals"></label><select id="manualCategory" aria-label="Filter by category"><option value="">All categories</option></select><select id="manualSort" aria-label="Sort manuals"><option value="featured">Recommended first</option><option value="newest">Newest year</option><option value="alpha">A to Z</option></select></div>
+ <div class="result-heading"><b id="manualCount"></b><div class="wrha-result-actions"><button type="button" class="clear-btn" id="refreshManualOrder" title="Apply the latest document availability without reloading the page">Refresh order</button><button class="clear-btn" id="clearManuals">Clear filters</button></div></div><div id="manualGrid" class="manual-grid"></div><div class="load-more-holder"><button id="moreManuals" class="btn btn-primary" hidden>Show more resources ↓</button></div><div class="empty-state" id="manualEmpty" hidden>No matching manuals. Try a different title or category.</div>
+ <div class="footer-note">Can't find a guideline? <a href="https://www.moh.gov.jm/mp-resources/" target="_blank" rel="noopener">Browse the MOHW medical-professional resource library ↗</a> or <a href="https://ncdip.moh.gov.jm/resources/" target="_blank" rel="noopener">MOHW NCD resources ↗</a>.</div>
+</section>
+<section data-page="legislation" class="page">
+<div class="page-heading"><div><span class="eyebrow">LAWS OF JAMAICA</span><h1>Health <em>Legislation</em></h1><p>Search Jamaican health-related Acts, regulations and subsidiary legislation using authoritative government sources.</p></div><span class="page-icon">⚖</span></div>
+<div class="content-note"><strong>Legal accuracy notice:</strong> The Ministry of Justice advises that online reproductions are informational and may not include all amendments. Confirm commencement and current consolidated text with the official legal publisher before relying on a law.</div>
+<div class="toolbar"><label class="search-box"><span>⌕</span><input id="lawSearch" type="search" placeholder="Search an Act, regulation or topic..." aria-label="Search health laws"></label><select id="lawCategory" aria-label="Filter legislation category"><option value="">All legal areas</option></select><select id="lawType" aria-label="Filter type"><option value="">All instrument types</option><option>Act</option><option>Regulations</option></select></div>
+<div class="result-heading"><b id="lawCount"></b><div class="wrha-result-actions"><button type="button" class="clear-btn" id="refreshLawOrder" title="Apply the latest document availability without reloading the page">Refresh order</button><button class="clear-btn" id="clearLaws">Clear filters</button></div></div>
+<div class="manual-grid" id="lawGrid"></div><div class="load-more-holder"><button type="button" id="moreLaws" class="btn btn-primary" hidden>Show more legislation ↓</button></div><div class="empty-state" id="lawEmpty" hidden>No legislation matched these filters.</div>
+<div class="footer-note">Official legal libraries: <a href="https://laws.moj.gov.jm/" target="_blank" rel="noopener">Laws of Jamaica</a> · <a href="https://lipj.gov.jm/" target="_blank" rel="noopener">Legal Information Portal of Jamaica</a> · <a href="https://www.moh.gov.jm/standards-and-regulation-division/legislative-framework/" target="_blank" rel="noopener">MOHW legislative framework</a></div>
+</section>
+<section data-page="facilities" class="page">
+ <div class="page-heading"><div><span class="eyebrow">NATIONAL FACILITY DIRECTORY</span><h1>Health facilities <em>across Jamaica</em></h1><p>Browse published listings across all 14 parishes, with the Western Region prioritised. Maps and location details must be verified before providing exact directions.</p></div><span class="page-icon">⌖</span></div>
+ <div class="content-note">Facility locations and directions should be confirmed before travel.</div>
+ <div class="toolbar"><label class="search-box"><span>⌕</span><input id="facilitySearch" type="search" autocomplete="off" placeholder="Search facility, community or parish..." aria-label="Search health facilities"></label><select id="facilityKind" aria-label="Facility type"><option value="">All facilities</option><option value="hospital">Hospitals</option><option value="centre">Health centres</option></select><select id="regionFilter" aria-label="Filter by region"><option value="">All regional health authorities</option><option>WRHA</option><option>NERHA</option><option>SERHA</option><option>SRHA</option></select><select id="parishFilter" aria-label="Filter by parish"><option value="">All 14 parishes</option></select></div>
+ <div class="map-panel"><div class="map-header"><div><b>Select a parish</b><p>Select a parish to browse hospitals and health centres.</p></div><button id="resetMap" class="text-link">Reset map</button></div><div id="facilityMap" role="region" aria-label="Illustrated Jamaica parish map with selectable parish badges"></div><div class="map-caption"><span class="green-key"></span>Parish listings&nbsp; <span class="gray-key"></span>No entries in this directory <span>· Counts are source-linked entries, not complete national totals</span></div><div class="map-credit">Map by amCharts, CC BY 4.0. Parish markers are navigation overlays, not facility coordinates.</div></div>
+ <div class="result-heading"><b id="facilityCount"></b><span class="hint">Open a facility for its source and map search</span></div><div id="facilityGrid" class="facility-grid"></div><div class="load-more-holder"><button id="moreFacilities" class="btn btn-primary" hidden>Show more facilities ↓</button></div><div class="empty-state" id="facilityEmpty" hidden>No matching facilities. Try another parish or search term.</div><div class="footer-note">Official sources: <a href="https://www.wrha.gov.jm/health-facilities/hanover/" target="_blank" rel="noopener">WRHA directory</a> · <a href="https://www.nerha.gov.jm/health-centres" target="_blank" rel="noopener">NERHA</a> · <a href="https://www.srha.gov.jm/healthhc.php" target="_blank" rel="noopener">SRHA</a> · <a href="https://www.moh.gov.jm/health-centre-dental-services/" target="_blank" rel="noopener">MOHW dental-service list</a></div>
+</section>
+<section data-page="training" class="page"><div class="page-heading"><div><span class="eyebrow">LEARNING & DEVELOPMENT</span><h1>Training <em>Academy</em></h1><p>Two selected platforms for continuous professional learning and practical skills development.</p></div><span class="page-icon">▣</span></div>
+ <div class="training-grid"><article class="training-card"><div class="training-art art-ncd"><div class="art-bubble">✦</div><span>WRHA ACADEMY</span><strong>NCD</strong><div class="art-line"></div><p>Patient-centred care · Better adherence</p></div><div class="training-body"><div class="course-label">WRHA PROFESSIONAL LEARNING</div><h2>WRHA NCD Adherence Counselling Academy</h2><p>Learning experiences supporting NCD adherence counselling, effective patient communication and behaviour-change skills.</p><a class="btn btn-primary" href="https://glenroygriffiths876-collab.github.io/WRHA-NCD-Adherence-Counselling-Academy/#home" target="_blank" rel="noopener">Launch NCD Academy ↗</a></div></article>
+ <article class="training-card"><div class="training-art art-study"><div class="art-bubble">▣</div><span>PROFESSIONAL STUDY</span><strong>STUDY HUB</strong><div class="art-line"></div><p>Knowledge · Practice · Progress</p></div><div class="training-body"><div class="course-label">PROFESSIONAL DEVELOPMENT</div><h2>JASDIS Study Hub</h2><p>Interactive study and knowledge reinforcement supporting Contact Investigator education and related professional development.</p><a class="btn btn-primary" href="https://glenroygriffiths876-collab.github.io/JASDIS-STUDY-HUB/index.html?source=pwa-v211" target="_blank" rel="noopener">Launch Study Hub ↗</a></div></article></div>
+</section>
+<section data-page="roles" class="page">
+ <div class="page-heading"><div><span class="eyebrow">OFFICIAL SOURCE DOCUMENTS</span><h1>Verified Healthcare <em>Positions & Functions</em></h1><p>Explore healthcare positions, responsibilities and qualifications across the health system.</p></div><span class="page-icon">♧</span></div>
+ 
+ <div class="establishment-references">
+   <a class="establishment-reference" href="https://www.mof.gov.jm/wp-content/uploads/Civil-Service-Establishment-General-Order-2026.pdf" target="_blank" rel="noopener"><span class="establishment-icon">▤</span><span><strong>2026 Civil Service Establishment Order</strong><small>MOFPS · 1,541-page original government document · Published 22 April 2026</small></span><span aria-hidden="true">↗</span></a>
+   <a class="establishment-reference" href="https://www.moh.gov.jm/staff-orders-for-the-public-service/" target="_blank" rel="noopener"><span class="establishment-icon">♙</span><span><strong>Staff Orders for the Public Service</strong><small>MOHW reference for public-service employment policies</small></span><span aria-hidden="true">↗</span></a>
+ </div>
+ <div class="toolbar">
+   <label class="search-box"><span>⌕</span><input type="search" id="roleSearch" placeholder="Search healthcare roles or job titles..." aria-label="Search verified job titles"></label>
+   <select id="roleGroup" aria-label="Filter professional category"><option value="">All professional categories</option></select>
+   
+   <select id="roleVerification" aria-label="Filter official documentary source"><option value="">All verified sources</option><option value="B">Official RHA title (Tier B)</option><option value="C">MOHW civil-service post (Tier C)</option></select>
+ </div>
+ <div class="role-summary-strip" id="roleSummaryStrip" aria-live="polite"></div>
+ <div class="result-heading"><b id="roleCount"></b></div>
+ <div id="rolesGrid" class="roles-grid"></div>
+ <div class="load-more-holder"><button id="moreRoles" class="btn btn-primary" hidden>Show more verified positions ↓</button></div>
+ <p class="role-disclaimer">Official job qualifications, duties, and reporting relationships are shown only where independently documented. Unknown details are deliberately left unspecified. Source references identify the issuing institution, original document and PDF page when available.</p>
+</section>
+<section data-page="about" class="page"><div class="page-heading"><div><span class="eyebrow">ABOUT THIS PROJECT</span><h1>Trusted information. <em>Better practice.</em></h1><p>A practical digital knowledge-access initiative for healthcare workers and other interested users.</p></div><span class="page-icon">ⓘ</span></div><div class="about-grid"><article class="about-main"><h2>What is the WRHA Manual & Resource Hub?</h2><p>The hub brings together publicly accessible national clinical guidelines, health-system policies, professional learning opportunities and source-linked facility information in one organised, searchable interface.</p><p>It is designed with the Western Regional Health Authority's service context in mind while making relevant national MOHW resources easier to find.</p><h3>Our approach</h3><ul><li>Preserve issuing authority and original document attribution.</li><li>Provide embedded reading and source/download options when technically supported.</li><li>Flag incomplete or historically dated material rather than presenting it as verified current guidance.</li><li>Make resources accessible on mobile devices and modest network connections.</li></ul><h3>Using official resources</h3><p>Consult the issuing authority and your organisation’s applicable policies when interpreting legislation, clinical guidance or historical documents.</p></article><aside class="about-aside"><span class="eyebrow">OFFICIAL INFORMATION</span><a href="https://www.wrha.gov.jm/" target="_blank" rel="noopener">WRHA official website ↗</a><a href="https://www.moh.gov.jm/" target="_blank" rel="noopener">MOHW official website ↗</a><a href="https://www.wrha.gov.jm/contact-us/" target="_blank" rel="noopener">WRHA contact information ↗</a><a href="https://www.moh.gov.jm/publications/" target="_blank" rel="noopener">MOHW publications ↗</a><hr><strong>Western Regional Health Authority</strong><p>31B Fairview Shopping Centre, Montego Bay, St. James, Jamaica</p><p>Tel: (876) 630-1860</p></aside></div></section>
+<footer class="site-footer"><div class="footer-identity"><img src="./assets/wrha-logo-hd.svg" onerror="this.onerror=null;this.src='./assets/wrha-logo-original.svg'" alt="" loading="lazy"><div><b>Western Regional Health Authority</b><p>Healthy Families Living in Healthy Communities</p><small>National publications retain their original issuing authorities.</small></div></div><div class="footer-social"><span class="footer-social-label">CONNECT WITH WRHA</span><div class="social-buttons">
+<a class="social-website" href="https://www.wrha.gov.jm/" target="_blank" rel="noopener" aria-label="Official WRHA website" title="WRHA website"><i class="fa-solid fa-globe" aria-hidden="true"></i></a>
+
+<a class="social-facebook" href="https://www.facebook.com/wrhagovjm" target="_blank" rel="noopener" aria-label="WRHA Facebook" title="Facebook"><i class="fa-brands fa-facebook-f" aria-hidden="true"></i></a>
+<a class="social-instagram" href="https://www.instagram.com/wrhagovjm" target="_blank" rel="noopener" aria-label="WRHA Instagram" title="Instagram"><i class="fa-brands fa-instagram" aria-hidden="true"></i></a>
+<a class="social-x" href="https://twitter.com/wrhagovjm" target="_blank" rel="noopener" aria-label="WRHA on X" title="X"><i class="fa-brands fa-x-twitter" aria-hidden="true"></i></a>
+</div><div class="mohw-partner-block"><span class="footer-social-label">NATIONAL HEALTH PARTNER</span><a class="mohw-logo-link" href="https://www.moh.gov.jm/" target="_blank" rel="noopener" aria-label="Visit Ministry of Health and Wellness Jamaica official website" title="Ministry of Health & Wellness, Jamaica"><img id="mohwPartnerLogo" src="./assets/mohw-logo.png" alt="Ministry of Health & Wellness, Jamaica official logo" loading="lazy"></a><span class="mohw-partner-caption">Official national health guidance and policies</span></div></div><a class="bc-hub-credit" href="https://beginningconcepts.org/" target="_blank" rel="noopener noreferrer" aria-label="Made by Beginning Concepts — visit website (opens in a new tab)" title="Made by Beginning Concepts"><img src="https://beginningconcepts.org/assets/brand-logo-hd.avif" alt="" width="30" height="30"><span><small>Made by</small>Beginning Concepts</span></a></footer>
+<!-- WAPS-inspired WRHA feedback, issue reporting and sharing utilities. -->
+<div class="hub-quick-actions" aria-label="WRHA Manual Hub support and sharing">
+  <div class="hub-support-actions" id="hubSupportMenu" hidden>
+    <button id="hubFeedbackFab" class="hub-fab hub-fab-feedback" type="button" aria-haspopup="dialog" aria-controls="hubFeedbackDialog" title="Leave feedback about this page" aria-label="Leave feedback">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8A8.5 8.5 0 0 1 12.5 20a8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8A8.5 8.5 0 0 1 12.5 3h.5A8.5 8.5 0 0 1 21 11.5Z"/><path d="M8 10h9M8 13.5h6"/></svg><span>Feedback</span>
+    </button>
+    <button id="hubIssueFab" class="hub-fab hub-fab-issue" type="button" aria-haspopup="dialog" aria-controls="hubFeedbackDialog" title="Report a problem with the hub" aria-label="Report an issue">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2.6 20h18.8L12 3Z"/><path d="M12 9v4M12 17h.01"/></svg><span>Report issue</span>
+    </button>
+    <button id="hubInstallFab" class="hub-fab hub-fab-install" type="button" aria-haspopup="dialog" aria-controls="hubInstallDialog" title="Install WRHA Manual & Resource Hub on your device" aria-label="Install WRHA Hub">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 5-5m-5 5-5-5M4 17v4h16v-4"/></svg><span>Install</span>
+  </button>
+    <button id="hubShareFab" class="hub-fab hub-fab-share" type="button" aria-haspopup="dialog" aria-controls="hubShareDialog" title="Share this hub by link or QR code" aria-label="Share the WRHA Manual and Resource Hub">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.6 6.8-4.2M8.6 13.4l6.8 4.2"/></svg><span>Share</span>
+  </button>
+  </div>
+  <button id="hubActionsToggle" class="hub-fab hub-actions-toggle" type="button" aria-expanded="false" aria-controls="hubSupportMenu" aria-label="Open support and sharing options" title="Support and sharing options"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>More</span></button>
+</div>
+<dialog id="hubInstallDialog" class="hub-utility-dialog hub-install-dialog" aria-labelledby="hubInstallTitle">
+ <div class="hub-dialog-header">
+  <img class="hub-install-logo" src="./assets/wrha-logo-hd.svg" onerror="this.onerror=null;this.src='./assets/wrha-logo-original.svg'" alt="Western Regional Health Authority">
+  <div><span class="hub-eyebrow">WRHA MANUAL & RESOURCE HUB</span><h2 id="hubInstallTitle">Install the Hub</h2></div>
+  <button type="button" class="hub-dialog-x" id="hubCloseInstall" aria-label="Close install instructions">×</button>
+ </div>
+ <p class="hub-dialog-lead" id="hubInstallLead">Add the hub to your home screen for an app-like experience with its own WRHA icon.</p>
+ <div class="hub-install-preview" aria-label="App icon preview">
+  <img src="./assets/app-icons/wrha-icon-192.png" alt="Official WRHA Hub app icon">
+  <div><strong>WRHA Hub</strong><small>Western Regional Health Authority</small></div>
+  <span class="hub-install-mini-label">FREE</span>
+ </div>
+ <div id="hubInstallSteps" class="hub-install-steps" aria-live="polite"></div>
+ <p class="hub-install-hint" id="hubInstallBrowserNote">Your browser controls whether an Install prompt appears.</p>
+ <div class="hub-dialog-actions">
+  <button id="hubInstallNow" type="button" class="hub-primary-action hub-install-now" hidden>Install WRHA Hub</button>
+  <button type="button" class="hub-secondary-action" id="hubInstallDone">Close</button>
+ </div>
+ <div class="hub-install-caveat">No app store, account or payment is required. The hub's public navigation can work with cached content when offline; external manuals, legislation sources and linked training websites still require internet access.</div>
+</dialog>
+<dialog id="hubFeedbackDialog" class="hub-utility-dialog" aria-labelledby="hubFeedbackTitle">
+  <form id="hubFeedbackForm">
+    <div class="hub-dialog-header"><div class="hub-dialog-emblem" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 5h16v12H9l-5 4V5Z"/><path d="M8 9h8M8 13h6"/></svg></div><div><span class="hub-eyebrow">WRHA RESOURCE HUB</span><h2 id="hubFeedbackTitle">Share feedback</h2></div><button class="hub-dialog-x" type="button" data-hub-close aria-label="Close feedback dialog">×</button></div>
+    <p id="hubFeedbackLead" class="hub-dialog-lead">Tell us what could be better.</p>
+    <p class="hub-context-pill">Page: <strong id="hubFeedbackScreen">Overview</strong></p>
+    <div class="hub-form-field"><label for="hubFeedbackType">What best describes this?</label><select id="hubFeedbackType" required></select></div>
+    <div class="hub-form-field"><label for="hubFeedbackMessage">Your message <span aria-hidden="true">*</span></label><textarea id="hubFeedbackMessage" rows="5" required maxlength="1200" placeholder="Describe your feedback or the issue you've noticed."></textarea><span class="hub-field-help">Please give enough detail to help us understand or reproduce the issue.</span></div>
+    <div class="hub-privacy-note"><strong>Privacy:</strong> Do not include patient names, medical records, passwords or confidential information. The page, browser and screen details will be added to help troubleshoot. Your email address will be visible to Beginning Concepts.</div>
+    <div class="hub-dialog-actions"><button id="hubSendFeedback" class="hub-primary-action" type="submit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Continue to email</button><button class="hub-secondary-action" type="button" data-hub-close>Cancel</button></div>
+    <div id="hubFeedbackResult" class="hub-sending-result" role="status" aria-live="polite" hidden>Your email app should open with a draft addressed to Beginning Concepts (beginningconcepts.org@gmail.com). Please press <strong>Send</strong> there. If it does not open, <a id="hubEmailFallback" href="#">open your email draft here</a>.</div>
+  </form>
+</dialog>
+<dialog id="hubShareDialog" class="hub-utility-dialog hub-share-dialog" aria-labelledby="hubShareTitle">
+  <div class="hub-dialog-header"><div class="hub-dialog-emblem hub-share-emblem" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.6 6.8-4.2M8.6 13.4l6.8 4.2"/></svg></div><div><span class="hub-eyebrow">SHARE WRHA RESOURCES</span><h2 id="hubShareTitle">Share the hub</h2></div><button class="hub-dialog-x" type="button" data-hub-close aria-label="Close sharing dialog">×</button></div>
+  <div id="hubShareChoices">
+    <p class="hub-dialog-lead">Invite someone to explore the manual library, legislation, health centres, training and verified positions.</p>
+    <div class="hub-share-grid">
+      <button type="button" class="hub-share-tile" id="hubNativeShare"><span class="hub-tile-icon">↗</span><b>Share link</b><small>WhatsApp, Messages, email and more</small></button>
+      <button type="button" class="hub-share-tile" id="hubCopyLink"><span class="hub-tile-icon">⧉</span><b>Copy link</b><small>Copy the hub's home address</small></button>
+      <button type="button" class="hub-share-tile" id="hubShowQr"><span class="hub-tile-icon">▦</span><b>QR code</b><small>Let someone scan with their camera</small></button>
+    </div>
+  </div>
+  <div id="hubQrPanel" hidden>
+    <button type="button" class="hub-back-link" id="hubQrBack">← Share options</button>
+    <div class="hub-qr-identity"><img src="./assets/wrha-logo-hd.svg" onerror="this.onerror=null;this.src='./assets/wrha-logo-original.svg'" alt="Western Regional Health Authority"><div><span class="hub-eyebrow">WRHA MANUAL & RESOURCE HUB</span><h3>Scan to open the hub</h3></div></div>
+    <div class="hub-qr-frame"><img id="hubQrImage" src="./assets/wrha-hub-share-qr.svg" alt="QR code for the official WRHA Manual and Resource Hub home page" loading="lazy"><p id="hubQrUnavailable" hidden>QR image unavailable. You can still copy and share the link below.</p></div>
+    <p class="hub-qr-help">Open the camera on another phone and point it at this code.</p>
+    <a id="hubDownloadQr" class="hub-qr-download" href="./assets/wrha-hub-share-qr.svg" download="WRHA_Manual_Resource_Hub_QR.svg">Download QR image ↓</a>
+  </div>
+  <div class="hub-share-link"><input id="hubShareUrl" type="text" readonly value="https://glenroygriffiths876-collab.github.io/WRHA-Manual-Resource-Hub/#home" aria-label="WRHA Hub share URL"><button id="hubCopyLinkInline" type="button">Copy</button></div>
+  <p id="hubShareStatus" class="hub-utility-status" role="status" aria-live="polite">Share the official hub link or show its QR code.</p>
+</dialog>
+<dialog id="pdfDialog" class="pdf-modal" aria-labelledby="pdfTitle">
+  <div class="modal-header">
+    <div class="modal-heading">
+      <span class="eyebrow">WRHA RESOURCE READER</span>
+      <h2 id="pdfTitle">Document</h2>
+      <p id="pdfMeta"></p>
+    </div>
+    <button class="modal-close" id="closePdf" type="button" aria-label="Close document viewer">✕</button>
+  </div>
+  <div id="pdfLegalEdition" class="wrha-legal-edition" hidden><span id="pdfLegalEditionText"></span> <a href="https://lipj.gov.jm/library" target="_blank" rel="noopener">Check amendments</a></div>
+  <div class="pdf-tools" id="pdfToolbar">
+    <button id="pdfPrevious" class="viewer-tool" type="button" aria-label="Previous page" title="Previous page">‹</button>
+    <span id="pdfCount" class="wrha-reader-count" aria-live="polite">Page —</span>
+    <button id="pdfNext" class="viewer-tool" type="button" aria-label="Next page" title="Next page">›</button>
+    <button id="pdfListen" class="viewer-tool" type="button" aria-label="Listen to the current page">Listen</button>
+    <details id="pdfTools"><summary>Tools</summary>
+      <div class="wrha-reader-panel">
+      <div class="wrha-reader-panel-head"><strong>Reading tools</strong><button id="pdfToolsClose" type="button" class="viewer-tool" aria-label="Close tools">✕</button></div>
+      <div class="wrha-reader-toolgroup"><span class="wrha-tool-label">Navigation &amp; view</span>
+      <div class="wrha-tool-row"><label>Page <input id="pdfPage" type="number" min="1" value="1" aria-label="PDF page number"> <span id="pdfTotal">/ —</span></label><button id="goPdfPage" class="viewer-tool" type="button">Go</button></div>
+      <div class="wrha-tool-row"><label>Zoom <select id="pdfZoom" aria-label="PDF zoom"><option value="auto">Fit page</option><option value="page-width">Fit width</option><option value="75">75% of fit</option><option value="100">100% of fit</option><option value="125">125% of fit</option><option value="150">150% of fit</option><option value="200">200% of fit</option><option value="250">250% of fit</option></select></label><button id="pdfZoomOut" class="viewer-tool" type="button" aria-label="Zoom out">−</button><button id="pdfZoomIn" class="viewer-tool" type="button" aria-label="Zoom in">+</button></div>
+      <div class="wrha-tool-row"><button id="pdfLayout" class="viewer-tool" type="button" aria-pressed="false">Two pages</button><button id="pdfSound" class="viewer-tool" type="button" aria-pressed="true">Sound on</button></div>
+      <div class="wrha-tool-row"><label class="pdf-find">Find <input id="pdfSearch" type="search" placeholder="Search text…" aria-label="Find text in PDF"></label><button id="pdfFindButton" class="viewer-tool" type="button">Find next</button></div>
+      <label class="wrha-wide-label">Chapters <select id="pdfOutline" aria-label="PDF bookmarks"><option value="">No bookmarks available</option></select></label>
+      <button id="pdfRetry" class="viewer-tool" type="button" hidden>Retry interactive reader</button>
+      </div>
+      <div class="wrha-reader-toolgroup"><span class="wrha-tool-label">Listen &amp; accessibility</span>
+      <div class="wrha-tool-row"><button id="pdfReadAll" class="viewer-tool" type="button">Read continuously</button><button id="pdfPause" class="viewer-tool" type="button">Pause</button><button id="pdfStop" class="viewer-tool" type="button">Stop</button></div>
+      <label class="wrha-wide-label">Voice <select id="pdfVoice"><option value="">Automatic · best English voice</option></select></label>
+      <label>Speed <select id="pdfRate"><option value=".75">0.75×</option><option value="1">1×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option></select></label>
+      <button id="pdfTranscriptToggle" class="viewer-tool" type="button" aria-expanded="false">Show page text</button><div id="pdfTranscript" tabindex="0" hidden></div>
+      <div class="wrha-tool-row"><label><input id="pdfContrast" type="checkbox"> High contrast</label><label><input id="pdfMotion" type="checkbox"> Reduce motion</label></div>
+      <label>Interface text <select id="pdfTextSize"><option value="normal">Normal</option><option value="large">Large</option><option value="xlarge">Extra large</option></select></label>
+      </div>
+      <div class="wrha-reader-toolgroup"><span class="wrha-tool-label">Document &amp; support</span>
+      <div class="wrha-tool-row"><a id="pdfDownload" href="#" target="_blank" rel="noopener">Download PDF</a><a id="pdfOriginal" href="#" target="_blank" rel="noopener">Open original PDF ↗</a><button id="pdfPrint" class="viewer-tool" type="button">Print PDF</button></div><div class="wrha-tool-row"><button id="pdfLocalOpen" type="button" class="viewer-tool">Read a saved PDF</button><input id="pdfLocalFile" type="file" accept="application/pdf,.pdf" hidden></div>
+      <div class="wrha-tool-row"><a id="pdfSource" href="#" target="_blank" rel="noopener">Publisher ↗</a><a id="pdfLegalAlt" href="https://lipj.gov.jm/" target="_blank" rel="noopener" hidden>Alternative legal portal ↗</a><button id="hubPdfReportIssue" class="viewer-tool hub-pdf-report" type="button" aria-haspopup="dialog" aria-controls="hubFeedbackDialog" title="Report a problem with this PDF">Report issue</button></div>
+      </div>
+      </div>
+    </details>
+    <button id="pdfReturnCollection" class="viewer-tool" type="button" hidden aria-label="Back to resource collection">Back</button>
+    <button id="pdfFullScreen" class="viewer-tool" type="button" aria-pressed="false">Full screen</button>
+  </div>
+  <div class="pdf-frame-wrap" id="pdfFrameWrap">
+    <div id="pdfLoading" class="reader-loading" role="status" aria-live="polite">Preparing document…</div>
+    <div id="pdfCanvasScroll" class="reader-pages" tabindex="0" aria-label="PDF reading area; use left and right arrows to turn pages" hidden>
+      <div id="pdfPageSurface" class="wrha-reader-book" aria-label="Document pages"></div>
+    </div>
+    <div id="pdfEmbeddedBar" class="wrha-embedded-bar" hidden><span id="pdfEmbeddedMode" role="status">Embedded document</span><button type="button" id="pdfAlternateEmbed" class="viewer-tool" hidden>Switch viewer</button><button type="button" id="pdfRetryEmbed" class="viewer-tool" hidden>Reload viewer</button></div>
+    <iframe id="pdfFrame" title="Embedded official document" loading="eager" referrerpolicy="no-referrer" hidden></iframe>
+    <div id="pdfImagePane" class="wrha-image-pane" hidden><img id="pdfSourceImage" referrerpolicy="no-referrer" alt=""></div>
+    <div id="pdfBlocked" class="wrha-embed-unavailable" hidden role="status">
+      <p>Document not available in the local reader.</p><button id="pdfRetryInline" class="viewer-tool" type="button" hidden>Reload</button>
+    </div>
+<div id="pdfWebResource" class="reader-webresource" hidden>
+      <div class="reader-web-icon" aria-hidden="true">▤</div>
+      <h3>Official web resource</h3>
+      <p>This entry is a webpage or collection of links, not a verified downloadable PDF. We will not present it as a PDF or invent a download.</p>
+      <div id="pdfCollectionItems" class="wrha-collection-items manual-grid"></div>
+      <button id="pdfCollectionBack" class="viewer-tool" type="button" hidden>Back to collection</button>
+      <a id="pdfWebLink" class="btn btn-secondary" href="#" target="_blank" rel="noopener">Open official webpage ↗</a>
+    </div>
+    <p id="pdfAudioStatus" role="status" aria-live="polite"></p>
+    <div id="pdfStatus" class="pdf-help" role="status" aria-live="polite">View and download the source document without losing your place in the hub.</div>
+  </div>
+</dialog>
+<dialog id="roleDialog" class="small-modal role-dialog" aria-labelledby="roleTitle">
+ <div class="small-modal-inner">
+ <button class="modal-close" id="closeRole" aria-label="Close role details">✕</button>
+ <span class="eyebrow">RHA PROFESSIONAL ROLE REFERENCE</span>
+ <h2 id="roleTitle"></h2>
+ <button id="hubRoleReportIssue" type="button" class="hub-inline-report" aria-haspopup="dialog" aria-controls="hubFeedbackDialog">Report incorrect role details ↗</button>
+ <div id="roleDetailBody"></div>
+ </div>
+</dialog>
+<dialog id="facilityDialog" class="small-modal"><div class="small-modal-inner"><button class="modal-close" id="closeFacility" aria-label="Close facility details">✕</button><span class="eyebrow">FACILITY DIRECTORY</span><h2 id="facilityTitle"></h2><button id="hubFacilityReportIssue" type="button" class="hub-inline-report" aria-haspopup="dialog" aria-controls="hubFeedbackDialog">Report inaccurate health-centre listing ↗</button><div id="facilityDetails"></div></div></dialog>
+<script defer src="./gia.js?v=mobile-readable-2"></script>
+<style>
+#wrhaAccessGear{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;border:1px solid #c4d2dc;border-radius:12px;background:#fff;color:#173b50;font-size:25px;cursor:pointer}
+#wrhaAccessDialog{box-sizing:border-box;width:min(94vw,440px);max-height:85dvh;overflow:auto;padding:20px;border:1px solid #8294a0;border-radius:16px;background:white;color:#142b38;font:inherit}
+#wrhaAccessDialog::backdrop{background:#0008}#wrhaAccessDialog label{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:48px;border-bottom:1px solid #aab7bf}#wrhaAccessDialog input{width:24px;height:24px}#wrhaAccessDialog button,#wrhaAccessDialog select{min-height:44px;font:inherit}#wrhaAccessDialog h2{margin:0 0 12px}
+:focus-visible{outline:3px solid #1265bd!important;outline-offset:3px!important}
+html.wrha-a-large{font-size:125%!important}html.wrha-a-xl{font-size:150%!important}
+html.wrha-a-large :is(p,li,button,a,label,input,select,textarea,td,th,span):not(svg *),html.wrha-a-xl :is(p,li,button,a,label,input,select,textarea,td,th,span):not(svg *){font-size: max(1rem, 1em)}
+html.wrha-a-spacing :is(p,li,button,a,label,td,th){line-height:1.65!important;letter-spacing:.12em!important;word-spacing:.16em!important}
+html.wrha-a-motion *,html.wrha-a-motion *::before,html.wrha-a-motion *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+html.wrha-a-contrast :is(body,header,main,aside,section,article,nav,dialog,div,button,input,select,textarea,a,p,span,h1,h2,h3,h4,li,td,th){color:#fff!important;background-color:#111!important;border-color:#fff!important;text-shadow:none!important;box-shadow:none!important}html.wrha-a-contrast a{text-decoration:underline!important}html.wrha-a-contrast :focus-visible{outline-color:#ffeb3b!important}
+html.wrha-a-targets :is(button,input,select,textarea){min-height:44px!important}html.wrha-a-links a{text-decoration:underline!important;text-underline-offset:.2em}
+html.wrha-a-contrast body{color-scheme:dark}
+html.wrha-a-contrast body :where(*):not(svg,svg *,canvas,img,video,iframe){color:#fff!important;-webkit-text-fill-color:currentColor!important;text-shadow:none!important;opacity:1!important}
+html.wrha-a-contrast body :is(a,a *,em,strong,.eyebrow,.text-link,.page-icon){color:#ffeb70!important;-webkit-text-fill-color:currentColor!important}
+html.wrha-a-contrast body :is(button,input,select,textarea,option,dialog,article,section,header,nav,aside,main,[role="button"],[role="tab"],[role="menuitem"]){background:#111!important;color:#fff!important;border-color:#ddd!important}
+html.wrha-a-contrast body :is(button,a,[role="tab"]):is(:hover,:focus-visible,[aria-selected="true"],[aria-current="page"],[aria-pressed="true"],.active),html.wrha-a-contrast body :is(button,a,[role="tab"]):is(:hover,:focus-visible,[aria-selected="true"],[aria-current="page"],[aria-pressed="true"],.active) *{background:#ffeb70!important;color:#111!important;-webkit-text-fill-color:currentColor!important}
+html.wrha-a-contrast body :is(input,textarea)::placeholder{color:#ddd!important;opacity:1}
+html.wrha-a-contrast body :is(input[type="checkbox"],input[type="radio"]){accent-color:#ffeb70}
+html.wrha-a-contrast body :is(h1,h2,h3,h4,h5,h6,p,li,label,small,summary,dt,dd,th,td,span,em,strong){background-image:none!important}
+html.wrha-a-contrast body :is(button,a) svg{color:inherit!important}
+html.wrha-a-contrast body :focus-visible{outline:3px solid #ffeb70!important;outline-offset:3px!important}
+html.wrha-a-contrast body :is([disabled],[aria-disabled="true"]){color:#bbb!important}
+#wrhaSkip{position:fixed;top:4px;left:4px;z-index:99999;background:#fff;color:#123;padding:12px;transform:translateY(-160%)}#wrhaSkip:focus{transform:none}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+</style>
+<dialog id="wrhaAccessDialog" aria-labelledby="wrhaAccessTitle"><div style="display:flex;justify-content:space-between;align-items:center;gap:12px"><h2 id="wrhaAccessTitle">Accessibility settings</h2><button type="button" id="wrhaAccessClose" aria-label="Close accessibility settings">×</button></div><label>Text size <select id="wrhaAccessSize"><option value="">Standard</option><option value="large">Large</option><option value="xl">Extra large</option></select></label><label>High contrast <input type="checkbox" data-access="contrast"></label><label>Extra text spacing <input type="checkbox" data-access="spacing"></label><label>Reduce motion <input type="checkbox" data-access="motion"></label><label>Larger controls <input type="checkbox" data-access="targets"></label><label>Underline links <input type="checkbox" data-access="links"></label><p>Document narration is available through Listen in the reader.</p><button type="button" id="wrhaAccessReset">Reset settings</button><p id="wrhaAccessStatus" role="status"></p></dialog>
+<script>
+(function(){const root=document.documentElement,gear=document.getElementById('wrhaAccessGear'),d=document.getElementById('wrhaAccessDialog'),size=document.getElementById('wrhaAccessSize'),checks=[...d.querySelectorAll('[data-access]')],key='wrha-access-v1';let p={};try{p=JSON.parse(localStorage.getItem(key)||'{}')||{}}catch(e){}function apply(){for(const k of ['large','xl','contrast','spacing','motion','targets','links'])root.classList.toggle('wrha-a-'+k,k===p.size||p[k]===true);size.value=['large','xl'].includes(p.size)?p.size:'';checks.forEach(x=>x.checked=p[x.dataset.access]===true)}function save(){try{localStorage.setItem(key,JSON.stringify(p))}catch(e){}apply()}apply();gear.onclick=()=>{d.showModal();size.focus()};document.getElementById('wrhaAccessClose').onclick=()=>d.close();d.addEventListener('close',()=>gear.focus());size.onchange=()=>{p.size=size.value;save()};checks.forEach(x=>x.onchange=()=>{p[x.dataset.access]=x.checked;save()});document.getElementById('wrhaAccessReset').onclick=()=>{p={};save();document.getElementById('wrhaAccessStatus').textContent='Accessibility settings reset.'};const main=document.querySelector('main');if(main){if(!main.id)main.id='wrhaMain';main.tabIndex=-1;const skip=document.createElement('a');skip.id='wrhaSkip';skip.href='#'+main.id;skip.textContent='Skip to main content';skip.onclick=e=>{e.preventDefault();main.focus();main.scrollIntoView()};document.body.prepend(skip)}})();
+</script>
+<style>#wrhaBreak{width:min(94vw,480px);max-height:90dvh;overflow:auto;border:1px solid #9db6b1;border-radius:20px;padding:16px;background:#f4f8fe;color:#082b63;box-sizing:border-box}#wrhaBreak::backdrop{background:#092a3dbb}#wrhaBreak button{min-height:44px;min-width:44px;border:1px solid #0750a6;border-radius:10px;background:#e3eaf4;color:#082b63;font:inherit;font-weight:700;cursor:pointer}#wrhaBreak canvas{display:block;width:min(100%, 310px);height:auto;margin:8px auto;touch-action:none;border:2px solid #0750a6;border-radius:12px}#wrhaBreak .break-pad{display:grid;grid-template-columns:repeat(3,48px);gap:4px;justify-content:center}#wrhaBreak .break-pad button:first-child{grid-column:2}#wrhaBreak .break-pad button:nth-child(2){grid-column:1}#wrhaBreak h2{margin:4px 0}#wrhaBreak p{margin:6px 0}</style>
+<dialog id="wrhaBreak" aria-labelledby="wrhaBreakTitle"><div style="display:flex;align-items:center;gap:12px"><img src="./assets/wrha-logo-original.svg" alt="Western Regional Health Authority logo" width="115" style="background:white;border-radius:8px"><div style="flex:1"><small>WESTERN REGIONAL HEALTH AUTHORITY</small><h2 id="wrhaBreakTitle">Take a Break · Snake</h2></div><button id="wrhaBreakClose" aria-label="Close game">×</button></div><p>Collect the dots and avoid your own tail. Swipe or use the arrows.</p><div style="display:flex;justify-content:space-between"><strong>Score: <span id="wrhaSnakeScore">0</span></strong><strong>Best: <span id="wrhaSnakeBest">0</span></strong></div><canvas id="wrhaSnakeCanvas" width="360" height="360" role="img" aria-label="Snake game board">Visual snake game board.</canvas><p id="wrhaSnakeStatus" role="status">Ready to play.</p><div style="display:flex;gap:8px;justify-content:center"><button id="wrhaSnakeStart">Start / restart</button><button id="wrhaSnakePause">Pause</button></div><div class="break-pad" aria-label="Direction controls"><button data-dir="0,-1" aria-label="Up">↑</button><button data-dir="-1,0" aria-label="Left">←</button><button data-dir="0,1" aria-label="Down">↓</button><button data-dir="1,0" aria-label="Right">→</button></div></dialog>
+<style>#wrhaWellbeing,#wrhaBreathe{width:min(94vw,460px);max-height:90dvh;overflow:auto;border:1px solid #a9bfdc;border-radius:20px;padding:20px;background:#f4f8fe;color:#082b63;box-sizing:border-box}#wrhaWellbeing::backdrop,#wrhaBreathe::backdrop{background:#082b6399}#wrhaWellbeing button,#wrhaBreathe button,#wrhaBreathe select{min-height:44px;border:1px solid #0750a6;border-radius:12px;padding:10px;background:#fff;color:#082b63;font:inherit;font-weight:700}#wrhaWellbeing .well-choice{display:block;width:100%;text-align:left;margin:12px 0;padding:16px}#wrhaWellbeing .well-choice small{display:block;font-weight:400}#wrhaBreathStage{height:240px;display:grid;place-items:center;position:relative}#wrhaBreathOrb{width:190px;height:190px;border-radius:50%;background:radial-gradient(circle,#d9edff,#1376cf);border:3px solid #0750a6;transform:scale(.58);transition:transform 4s linear;display:grid;place-items:center}#wrhaBreathOrb img{width:75%;background:white;border-radius:12px}#wrhaBreathOrb.inhale{transform:scale(1);transition-duration:4s}#wrhaBreathOrb.exhale{transform:scale(.58);transition-duration:6s}html.wrha-a-motion #wrhaBreathOrb{transform:none!important}@media(prefers-reduced-motion:reduce){#wrhaBreathOrb{transform:none!important;transition:none!important}}html.wrha-a-contrast #wrhaBreathOrb{border:4px solid #ffeb70!important;background:#111!important}</style>
+<dialog id="wrhaWellbeing" aria-labelledby="wrhaWellTitle"><div style="display:flex;align-items:center;gap:12px"><img src="./assets/wrha-logo-original.svg" width="100" alt="WRHA"><h2 id="wrhaWellTitle" style="flex:1">Take a Break</h2><button id="wrhaWellClose" aria-label="Close wellbeing menu">×</button></div><button class="well-choice" id="wrhaChooseSnake">WRHA Snake<small>Enjoy a quick game.</small></button><button class="well-choice" id="wrhaChooseBreath">Breathe &amp; Reset<small>Take a moment for yourself.</small></button></dialog>
+<dialog id="wrhaBreathe" aria-labelledby="wrhaBreathTitle"><div style="display:flex;justify-content:space-between;align-items:center"><h2 id="wrhaBreathTitle">Breathe &amp; Reset</h2><button id="wrhaBreathClose" aria-label="Close breathing exercise">×</button></div><p>Breathe gently and comfortably. Stop if you feel dizzy or uncomfortable.</p><label>Session duration <select id="wrhaBreathDuration"><option value="60">1 minute</option><option value="180">3 minutes</option><option value="300">5 minutes</option></select></label><div id="wrhaBreathStage" aria-hidden="true"><div id="wrhaBreathOrb"><img src="./assets/wrha-logo-original.svg" alt=""></div></div><h3 id="wrhaBreathPhase" role="status" style="text-align:center">Ready when you are</h3><p id="wrhaBreathTime" style="text-align:center;font-variant-numeric:tabular-nums">1:00</p><div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap"><button id="wrhaBreathStart">Start</button><button id="wrhaBreathStop">Stop / reset</button></div><p style="text-align:center">Inhale for 4 seconds · Exhale for 6 seconds</p></dialog>
+<script>(()=>{const $=id=>document.getElementById(id),menu=$('wrhaWellbeing'),d=$('wrhaBreathe'),orb=$('wrhaBreathOrb'),duration=$('wrhaBreathDuration'),phase=$('wrhaBreathPhase'),time=$('wrhaBreathTime');let timer=null,start=0,last=-1;function showTime(n){time.textContent=Math.floor(n/60)+':'+String(n%60).padStart(2,'0')}function stop(msg='Ready when you are'){clearInterval(timer);timer=null;last=-1;orb.className='';phase.textContent=msg;duration.disabled=false;$('wrhaBreathStart').disabled=false;showTime(Number(duration.value))}function tick(){const elapsed=(performance.now()-start)/1000,remain=Math.max(0,Math.ceil(Number(duration.value)-elapsed));showTime(remain);if(!remain){stop('Session complete. Take your time.');showTime(0);return}const p=elapsed%10<4?0:1;if(p!==last){last=p;orb.className=p?'exhale':'inhale';phase.textContent=p?'Breathe out slowly':'Breathe in gently'}}$('wrhaWellClose').onclick=()=>menu.close();$('wrhaChooseBreath').onclick=()=>{menu.close();stop();d.showModal();duration.focus()};$('wrhaBreathClose').onclick=()=>d.close();d.addEventListener('close',()=>{stop();$('wrhaBreakOpen').focus()});duration.onchange=()=>showTime(Number(duration.value));$('wrhaBreathStart').onclick=()=>{if(timer)return;start=performance.now();last=-1;duration.disabled=true;$('wrhaBreathStart').disabled=true;tick();timer=setInterval(tick,100)};$('wrhaBreathStop').onclick=()=>stop();document.addEventListener('visibilitychange',()=>{if(document.hidden&&timer)stop('Session stopped. Start again when ready.')})})();</script><script>
+(()=>{const $=id=>document.getElementById(id),d=$('wrhaBreak'),open=$('wrhaBreakOpen'),canvas=$('wrhaSnakeCanvas'),ctx=canvas.getContext('2d'),n=18,cell=20;const logo=new Image();logo.src='./assets/wrha-logo-original.svg';logo.onload=()=>{if(snake)draw()};let snake,food,dir,next,locked,score,best=0,timer=null,paused=false,ended=false,startPoint;try{best=Number(localStorage.getItem('wrhaSnakeBest'))||0}catch(_){}function status(t){$('wrhaSnakeStatus').textContent=t}function scores(){$('wrhaSnakeScore').textContent=score;$('wrhaSnakeBest').textContent=best}function place(){const empty=[];for(let y=0;y<n;y++)for(let x=0;x<n;x++)if(!snake.some(s=>s.x===x&&s.y===y))empty.push({x,y});food=empty.length?empty[Math.floor(Math.random()*empty.length)]:null}function draw(){const hc=document.documentElement.classList.contains('wrha-a-contrast');ctx.fillStyle=hc?'#111':'#ffffff';ctx.fillRect(0,0,360,360);if(logo.complete&&logo.naturalWidth){ctx.save();ctx.globalAlpha=hc?0.08:0.12;const w=270,h=w*logo.naturalHeight/logo.naturalWidth;ctx.drawImage(logo,(360-w)/2,(360-h)/2,w,h);ctx.restore()}if(food){ctx.fillStyle=hc?'#ffeb70':'#b71c48';ctx.beginPath();ctx.arc(food.x*cell+10,food.y*cell+10,7,0,Math.PI*2);ctx.fill()}snake.forEach((s,i)=>{ctx.fillStyle=hc?'#fff':i?'#0750a6':'#082b63';ctx.fillRect(s.x*cell+1,s.y*cell+1,18,18)})}function stop(){clearInterval(timer);timer=null}function reset(){stop();snake=[{x:9,y:9},{x:8,y:9},{x:7,y:9}];dir=next={x:1,y:0};locked=false;score=0;paused=false;ended=false;place();scores();draw();$('wrhaSnakePause').textContent='Pause'}function finish(t){stop();ended=true;status(t+' Score: '+score)}function tick(){dir=next;locked=false;const h={x:(snake[0].x+dir.x+n)%n,y:(snake[0].y+dir.y+n)%n},eat=food&&h.x===food.x&&h.y===food.y;if(snake.slice(0,eat?snake.length:-1).some(s=>s.x===h.x&&s.y===h.y)){finish('Game over.');return}snake.unshift(h);if(eat){score++;if(score>best){best=score;try{localStorage.setItem('wrhaSnakeBest',best)}catch(_){}}scores();place();if(!food){draw();finish('You win!');return}}else snake.pop();draw()}function play(){stop();paused=false;timer=setInterval(tick,125);$('wrhaSnakePause').textContent='Pause';status('Playing')}function turn(x,y){if(!timer||locked||(x===-dir.x&&y===-dir.y))return;next={x,y};locked=true}open.onclick=e=>{e.preventDefault();e.stopPropagation();const menu=$('wrhaWellbeing'),sidebar=$('sidebar'),toggle=$('menuBtn');sidebar.classList.remove('open');toggle.setAttribute('aria-expanded','false');toggle.setAttribute('aria-label','Open navigation');if(!menu.open)menu.showModal()};document.getElementById('wrhaChooseSnake').onclick=()=>{document.getElementById('wrhaWellbeing').close();reset();status('Ready to play.');d.showModal();$('wrhaSnakeStart').focus()};$('wrhaBreakClose').onclick=()=>d.close();d.addEventListener('close',()=>{stop();open.focus()});$('wrhaSnakeStart').onclick=()=>{reset();play()};$('wrhaSnakePause').onclick=()=>{if(ended)return;if(timer){stop();paused=true;status('Paused');$('wrhaSnakePause').textContent='Resume'}else if(paused)play()};d.querySelectorAll('[data-dir]').forEach(b=>b.onclick=()=>turn(...b.dataset.dir.split(',').map(Number)));d.addEventListener('keydown',e=>{const m={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0]};if(m[e.key]){e.preventDefault();turn(...m[e.key])}});canvas.addEventListener('pointerdown',e=>{startPoint=[e.clientX,e.clientY];canvas.setPointerCapture(e.pointerId)});canvas.addEventListener('pointerup',e=>{if(!startPoint)return;const x=e.clientX-startPoint[0],y=e.clientY-startPoint[1];startPoint=null;if(Math.max(Math.abs(x),Math.abs(y))>15)Math.abs(x)>Math.abs(y)?turn(Math.sign(x),0):turn(0,Math.sign(y))});document.addEventListener('visibilitychange',()=>{if(document.hidden&&timer){stop();paused=true;status('Paused');$('wrhaSnakePause').textContent='Resume'}})})();
+</script></body></html>
