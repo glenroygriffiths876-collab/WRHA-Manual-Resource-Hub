@@ -22,7 +22,7 @@ for(const [id,entry] of Object.entries(library)){
  const b=fs.readFileSync(p);if(!b.subarray(0,1024).includes(Buffer.from('%PDF-'))||crypto.createHash('sha256').update(b).digest('hex')!==entry.sha256)errors.push('Invalid PDF or checksum mismatch: '+id);
 }
 
-const runtimeScripts=['data.js','catalog-extra.js','document-overrides.js','establishment-resource.js','deep-manual-sources.js','reader-sources.js','catalog-deep-audit-20261117.js','legal-source-routes.js','document-library-manifest.js','stable-document-routes.js'];
+const runtimeScripts=['data.js','catalog-extra.js','document-overrides.js','establishment-resource.js','deep-manual-sources.js','reader-sources.js','catalog-deep-audit-20261117.js','legal-source-routes.js','document-library-manifest.js','stable-document-routes.js','current-editions.js'];
 const runtime={};
 const ctx=vm.createContext({window:runtime,URL,location:new URL('https://glenroygriffiths876-collab.github.io/WRHA-Manual-Resource-Hub/')});
 for(const f of runtimeScripts){const p=check(f);if(p)vm.runInContext(fs.readFileSync(p,'utf8'),ctx,{filename:f,timeout:15000});}
