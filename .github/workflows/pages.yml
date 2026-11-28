@@ -71,6 +71,7 @@ jobs:
           cp /tmp/package/LICENSE* _site/vendor/transformers/ || true
           test -s _site/vendor/transformers/transformers.min.js
           sudo apt-get update -qq && sudo apt-get install -y poppler-utils tesseract-ocr tesseract-ocr-eng
+          node scripts/audit-manual-editions.mjs
           python3 scripts/build-gia-index.py
           python3 -c 'import json; d=json.load(open("_site/gia-index.json")); assert d["entries"], "Empty Gia index"; assert all(e["page"]>0 and e["text"].strip() for e in d["entries"]); print("Gia coverage:", len(d["coverage"]), "documents", len(d["entries"]), "passages", len(d["missing"]), "missing")'
           touch _site/.nojekyll
