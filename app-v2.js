@@ -181,7 +181,7 @@ function buildMap(){const root=$('facilityMap');if(root.dataset.ready)return;roo
  root.querySelectorAll('[data-mapparish]').forEach(b=>b.addEventListener('click',()=>{const p=b.dataset.mapparish;activeCombined=p==='KSA';$('parishFilter').value=activeCombined?'':p;$('regionFilter').value='';$('facilitySearch').value='';facLimit=36;filterFacilities();root.querySelectorAll('.parish-badge').forEach(x=>x.classList.toggle('selected',x===b));$('facilityCount').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth',block:'start'});}));
 }
 function filterFacilities(){const q=$('facilitySearch').value.trim().toLowerCase(),region=$('regionFilter').value,parish=$('parishFilter').value;
- const kind=$('facilityKind').value; const items=D.facilities.filter(f=>(!kind||(kind==='hospital'?f.type==='Hospital':f.type!=='Hospital'))&&(!region||f.rha===region)&&(!parish||f.parish===parish)&&(!activeCombined||['Kingston','St. Andrew'].includes(f.parish))&&(!q||[f.name,f.parish,f.rha,f.address].join(' ').toLowerCase().includes(q))).sort((a,b)=>a.parish.localeCompare(b.parish)||a.name.localeCompare(b.name));
+ const kind=$('facilityKind')?.value||''; const items=D.facilities.filter(f=>(!kind||(kind==='hospital'?f.type==='Hospital':f.type!=='Hospital'))&&(!region||f.rha===region)&&(!parish||f.parish===parish)&&(!activeCombined||['Kingston','St. Andrew'].includes(f.parish))&&(!q||[f.name,f.parish,f.rha,f.address].join(' ').toLowerCase().includes(q))).sort((a,b)=>a.parish.localeCompare(b.parish)||a.name.localeCompare(b.name));
  const place=activeCombined?' in Kingston & St. Andrew':parish?' in '+parish:'';
  $('facilityCount').textContent=items.length+' published facility entries'+place+' (coverage incomplete)';
  $('facilityEmpty').hidden=items.length!==0;
@@ -189,9 +189,9 @@ function filterFacilities(){const q=$('facilitySearch').value.trim().toLowerCase
  $('facilityGrid').querySelectorAll('[data-facility]').forEach(b=>b.addEventListener('click',()=>openFacility(D.facilities.find(f=>f.id===b.dataset.facility))));
  $('moreFacilities').hidden=items.length<=facLimit;
 }
-['facilitySearch','regionFilter','parishFilter','facilityKind'].forEach(x=>$(x).addEventListener(x==='facilitySearch'?'input':'change',()=>{activeCombined=false;facLimit=36;filterFacilities();$('facilityMap').querySelectorAll('.parish-badge').forEach(b=>b.classList.remove('selected'))}));
+['facilitySearch','regionFilter','parishFilter','facilityKind'].forEach(x=>$(x)?.addEventListener(x==='facilitySearch'?'input':'change',()=>{activeCombined=false;facLimit=36;filterFacilities();$('facilityMap').querySelectorAll('.parish-badge').forEach(b=>b.classList.remove('selected'))}));
 $('moreFacilities').addEventListener('click',()=>{facLimit+=36;filterFacilities()});
-$('resetMap').addEventListener('click',()=>{$('facilityKind').value='';activeCombined=false;facLimit=36;$('facilitySearch').value='';$('regionFilter').value='';$('parishFilter').value='';filterFacilities();$('facilityMap').querySelectorAll('.parish-badge').forEach(b=>b.classList.remove('selected'))});
+$('resetMap').addEventListener('click',()=>{if($('facilityKind'))$('facilityKind').value='';activeCombined=false;facLimit=36;$('facilitySearch').value='';$('regionFilter').value='';$('parishFilter').value='';filterFacilities();$('facilityMap').querySelectorAll('.parish-badge').forEach(b=>b.classList.remove('selected'))});
 function openFacility(f){if(!f)return;$('facilityTitle').textContent=f.name;const rows=[['Parish',f.parish],['Regional authority',f.rha],['Facility type',f.type==='Hospital'?'Hospital':f.type?'Type '+f.type:'Not stated'],['Address',f.address||'Address not published in source'],['Telephone',f.phone||'Not available'],['Directory scope',f.scope],['Verified coordinates','Not available — verify before travel']];
  $('facilityDetails').innerHTML=rows.map(([name,value])=>'<div class="detail-line"><strong>'+esc(name)+'</strong>'+esc(value)+'</div>').join('');
  const maps='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(f.name+', '+f.parish+', Jamaica');
