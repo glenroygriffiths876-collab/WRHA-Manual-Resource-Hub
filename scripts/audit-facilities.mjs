@@ -12,7 +12,7 @@ for(const f of facilities){
  if(ids.has(f.id))issues.push({id:f.id,problem:'duplicate id'});ids.add(f.id);
  const key=(f.parish+'|'+f.name).toLowerCase().replace(/[^a-z0-9|]/g,'');
  if(keys.has(key))issues.push({id:f.id,problem:'duplicate name within parish'});keys.add(key);
- const slug=f.parish.toLowerCase().replace(/\s+/g,'-');
+ const slug=f.parish.toLowerCase().replace(/\./g,'').replace(/\s+/g,'-');
  if(f.source.includes('wrha.gov.jm/health-facilities/')&&!f.source.includes('/'+slug+'/'))issues.push({id:f.id,problem:'source parish mismatch'});
 }
 if(facilities.some(f=>f.parish==='Hanover'&&/baulk/i.test(f.name)))issues.push({problem:'Baulk incorrectly listed in Hanover'});
