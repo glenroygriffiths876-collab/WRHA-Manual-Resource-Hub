@@ -101,3 +101,17 @@ body:has(dialog[open]) .hub-quick-actions{opacity:0;visibility:hidden;pointer-ev
 .hub-pdf-report{color:#a4394a!important;border-color:#f1cfda!important;background:#fff7f8!important}
 .site-footer{margin-bottom:76px}
 @media(max-width:740px){.site-footer{margin-bottom:68px}.hub-inline-report{font-size:10.5px}}
+
+/* Compact two-launcher layout: Gia remains separate at bottom right. */
+.hub-quick-actions{left:16px;right:auto;bottom:max(16px,env(safe-area-inset-bottom));display:block;z-index:75}
+.hub-support-actions[hidden]{display:none!important}
+.hub-support-actions{position:absolute;left:0;bottom:calc(100% + 12px);display:flex;flex-direction:column;align-items:stretch;gap:8px;min-width:156px;animation:hubMenuAppear .18s ease-out}
+.hub-support-actions .hub-fab{justify-content:flex-start;min-width:156px;min-height:44px;border-radius:14px}
+.hub-actions-toggle{background:#0759a5;color:white;border-color:#0759a5;min-width:94px}
+.hub-actions-toggle[aria-expanded="true"]{background:#143b61}
+.hub-actions-toggle[aria-expanded="true"] svg{transform:rotate(45deg)}
+@keyframes hubMenuAppear{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.site-footer{margin-bottom:0!important}
+.site-footer .bc-hub-credit{position:static!important;inset:auto!important;transform:none!important;float:none!important;display:inline-flex;margin:18px auto 4px;vertical-align:middle;box-shadow:none}
+@media(max-width:740px){.hub-quick-actions{left:12px;right:auto;bottom:max(12px,env(safe-area-inset-bottom))}.hub-actions-toggle{width:52px;height:52px;min-width:52px;border-radius:16px}.hub-support-actions .hub-fab{width:auto;height:auto;min-height:44px;padding:0 13px}.hub-support-actions .hub-fab span{display:inline}.site-footer{margin-bottom:0!important}}
+@media(prefers-reduced-motion:reduce){.hub-support-actions{animation:none!important}}
