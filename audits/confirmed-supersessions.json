@@ -1,0 +1,33 @@
+{
+  "policy": "Only explicit full replacement removes an older edition. Amendments, addenda, forms and supplements are retained.",
+  "reviewedOn": "2026-11-28",
+  "relationships": [
+    {
+      "olderId": "deep-old-interim-diabetes",
+      "currentId": "official-2",
+      "type": "full-guideline-replacement",
+      "evidence": "2020 interim diabetes guideline and 2024 approved type 2 diabetes guideline; catalogue identifies interim as superseded",
+      "publisherSource": "https://ncdip.moh.gov.jm/resources/",
+      "confidence": "catalogue-supported",
+      "decision": "exclude-older"
+    },
+    {
+      "olderId": "deep-old-interim-hypertension",
+      "currentId": "official-3",
+      "type": "full-guideline-replacement",
+      "evidence": "2020 interim hypertension guideline and 2024 approved hypertension guideline; catalogue identifies interim as superseded",
+      "publisherSource": "https://ncdip.moh.gov.jm/resources/",
+      "confidence": "catalogue-supported",
+      "decision": "exclude-older"
+    },
+    {
+      "olderId": "mohw-extended-6",
+      "currentId": "expanded-12",
+      "type": "new-edition",
+      "evidence": "Catalogue identifies original national NCD screening guidelines as superseded by 2024 second edition",
+      "publisherSource": "https://ncdip.moh.gov.jm/resources/",
+      "confidence": "catalogue-supported",
+      "decision": "exclude-older"
+    }
+  ]
+}
