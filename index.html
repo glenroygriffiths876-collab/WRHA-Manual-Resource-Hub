@@ -49,7 +49,7 @@
   <script defer src="./reader-availability.js?v=local-library-6"></script>
 <script defer src="./viewer.js?v=english-only-1"></script>
 <script defer src="./current-editions.js?v=1"></script>
-<script defer src="./app-hospitals-v5.js"></script>
+<script defer src="./app-hospitals-v6.js"></script>
 <script defer src="./hub-utilities.js?v=compact-menu-3"></script>
 <script defer src="./pwa-install.js?v=wellbeing-stable-10"></script>
 <style>.local-recovery-register{margin:18px 0;padding:14px 16px;border:1px solid #b7c5cc;border-radius:10px;font-size:.9rem}.local-recovery-register summary{cursor:pointer;font-weight:600}.local-recovery-register li{margin:.4rem 0}.local-recovery-register[hidden]{display:none}</style>
@@ -90,7 +90,7 @@
 <button type="button" data-view="home" class="nav-button active"><span>⌂</span> Overview</button>
 <button type="button" data-view="manuals" class="nav-button"><span>▤</span> Manual Library</button>
 <button type="button" data-view="legislation" class="nav-button"><span>⚖</span> Health Legislation</button>
-<button type="button" data-view="facilities" class="nav-button"><span>⌖</span> Health Centres</button>
+<button type="button" data-view="facilities" class="nav-button"><span>⌖</span> Health Facilities</button>
 <button type="button" data-view="training" class="nav-button"><span>▣</span> Training Academy</button>
 <button type="button" data-view="roles" class="nav-button"><span>♧</span> Roles & Functions</button>
 <button type="button" data-view="about" class="nav-button"><span>ⓘ</span> About the Hub</button>
@@ -137,7 +137,7 @@
 <section data-page="facilities" class="page">
  <div class="page-heading"><div><span class="eyebrow">NATIONAL FACILITY DIRECTORY</span><h1>Health facilities <em>across Jamaica</em></h1><p>Browse published listings across all 14 parishes, with the Western Region prioritised. Maps and location details must be verified before providing exact directions.</p></div><span class="page-icon">⌖</span></div>
  <div class="content-note">Facility locations and directions should be confirmed before travel.</div>
- <div class="toolbar"><label class="search-box"><span>⌕</span><input id="facilitySearch" type="search" autocomplete="off" placeholder="Search facility, community or parish..." aria-label="Search health centres"></label><select id="facilityKind" aria-label="Facility type"><option value="">All facilities</option><option value="hospital">Hospitals</option><option value="centre">Health centres</option></select><select id="regionFilter" aria-label="Filter by region"><option value="">All regional health authorities</option><option>WRHA</option><option>NERHA</option><option>SERHA</option><option>SRHA</option></select><select id="parishFilter" aria-label="Filter by parish"><option value="">All 14 parishes</option></select></div>
+ <div class="toolbar"><label class="search-box"><span>⌕</span><input id="facilitySearch" type="search" autocomplete="off" placeholder="Search facility, community or parish..." aria-label="Search health facilities"></label><select id="facilityKind" aria-label="Facility type"><option value="">All facilities</option><option value="hospital">Hospitals</option><option value="centre">Health centres</option></select><select id="regionFilter" aria-label="Filter by region"><option value="">All regional health authorities</option><option>WRHA</option><option>NERHA</option><option>SERHA</option><option>SRHA</option></select><select id="parishFilter" aria-label="Filter by parish"><option value="">All 14 parishes</option></select></div>
  <div class="map-panel"><div class="map-header"><div><b>Select a parish</b><p>Select a parish to browse hospitals and health centres.</p></div><button id="resetMap" class="text-link">Reset map</button></div><div id="facilityMap" role="region" aria-label="Illustrated Jamaica parish map with selectable parish badges"></div><div class="map-caption"><span class="green-key"></span>Parish listings&nbsp; <span class="gray-key"></span>No entries in this directory <span>· Counts are source-linked entries, not complete national totals</span></div><div class="map-credit">Map by amCharts, CC BY 4.0. Parish markers are navigation overlays, not facility coordinates.</div></div>
  <div class="result-heading"><b id="facilityCount"></b><span class="hint">Open a facility for its source and map search</span></div><div id="facilityGrid" class="facility-grid"></div><div class="load-more-holder"><button id="moreFacilities" class="btn btn-primary" hidden>Show more facilities ↓</button></div><div class="empty-state" id="facilityEmpty" hidden>No matching facilities. Try another parish or search term.</div><div class="footer-note">Official sources: <a href="https://www.wrha.gov.jm/health-facilities/hanover/" target="_blank" rel="noopener">WRHA directory</a> · <a href="https://www.nerha.gov.jm/health-centres" target="_blank" rel="noopener">NERHA</a> · <a href="https://www.srha.gov.jm/healthhc.php" target="_blank" rel="noopener">SRHA</a> · <a href="https://www.moh.gov.jm/health-centre-dental-services/" target="_blank" rel="noopener">MOHW dental-service list</a></div>
 </section>
