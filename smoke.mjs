@@ -62,7 +62,7 @@ click('#hubFeedbackDialog [data-hub-close]');
 click('#closeFacility');
 click('#resetMap');
 click('[data-view="roles"]');
-const roleSearch=visible('#roleSearch');roleSearch.value='HPC/EH 1';roleSearch.dispatchEvent(new w.Event('input',{bubbles:true}));assert(d.getElementById('roleCount').textContent.includes('source-verified'));assert(d.getElementById('rolesGrid').textContent.includes('Public Health Inspector 1'));
+const roleSearch=visible('#roleSearch');roleSearch.value='HPC/EH 1';roleSearch.dispatchEvent(new w.Event('input',{bubbles:true}));assert(d.getElementById('roleCount').textContent.includes('healthcare positions'));assert(d.getElementById('rolesGrid').textContent.includes('Public Health Inspector 1'));
 click('#rolesGrid [data-role-id]');
 assert(d.querySelector('#roleDialog[open]'));
 click('#hubRoleReportIssue');
