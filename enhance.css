@@ -68,3 +68,28 @@ html{scroll-padding-top:120px}body{background:linear-gradient(130deg,#f6faff,#f2
 .doc-cover .reference-cover strong{font-size:clamp(9px,1.3vw,14px);line-height:1.24;color:#123d68;-webkit-line-clamp:7}
 .reference-cover-publisher,.reference-cover-year{font-size:8px;line-height:1.25;color:#426282}
 .doc-cover .reference-cover small{font-size:7px;letter-spacing:.045em;color:#446b8e}
+
+/* Mobile-first readability: larger touch-friendly text without desktop disruption. */
+@media (max-width: 760px) {
+  body { font-size: 17px; line-height: 1.65; }
+  .content, .page, .about-main, .about-aside { font-size: 17px; }
+  .nav-button, .sidebar a, .sidebar button { font-size: 16px; line-height: 1.45; }
+  .page-heading p, .section-title p, .hero p, .content-note,
+  .about-main p, .about-main li, .about-aside p, .training-body p,
+  .manual-card p, .role-card p, .facility-card p, .detail-line,
+  .manual-meta, .manual-desc { font-size: 16px; line-height: 1.6; }
+  .manual-card h3, .role-card h3, .training-body h3,
+  .facility-card h3, .section-title h2 { font-size: 19px; line-height: 1.4; }
+  .stat small, .manual-card small, .role-card small,
+  .eyebrow, .course-label, .filter-pills button { font-size: 13px; line-height: 1.45; }
+  .stat strong { font-size: 26px; }
+  .toolbar input, .toolbar select, .toolbar button,
+  .search-box input, .filter-pills button,
+  .manual-card button, .role-card button,
+  .facility-card button, .content button,
+  .content input, .content select, .content textarea {
+    font-size: 16px;
+  }
+  .content button, .toolbar button, .filter-pills button { min-height: 42px; }
+  .site-footer, .site-footer a, .site-footer p { font-size: 14px; }
+}
