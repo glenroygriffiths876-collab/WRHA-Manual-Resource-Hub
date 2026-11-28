@@ -1,26 +1,17 @@
 {
-  "auditDateUTC": "2026-11-12T20:17:17.312168+00:00",
+  "auditDateUTC": "2026-11-28T19:25:41.953893+00:00",
   "scope": "All publicly indexed manuals and legislation; remote responses from GitHub Actions",
   "records": 104,
   "summary": {
-    "http_error": 16,
+    "html_page": 5,
     "tls_certificate_error": 30,
+    "unknown_response": 1,
     "unsupported_host": 1,
-    "verified_pdf": 57
+    "verified_pdf": 67
   },
   "declaredPdfWithoutVerifiedPdf": [
-    "official-2",
-    "official-3",
-    "official-4",
-    "official-5",
-    "official-6",
     "mofps-civil-establishment-2026",
-    "expanded-11",
-    "expanded-12",
-    "expanded-13",
     "deep-nutrition-colorectal-care",
-    "deep-asthma-management-form",
-    "deep-diabetes-control-checklist",
     "law-1",
     "law-3",
     "law-4",
@@ -47,7 +38,9 @@
     "law-extra-28",
     "law-extra-29"
   ],
-  "webPagesWithDiscoveredPdf": [],
+  "webPagesWithDiscoveredPdf": [
+    "expanded-16"
+  ],
   "limitations": [
     "Verified PDF signature confirms reachable PDF content from audit runner, not CORS, browser iframe permission, legal permission to mirror or latest edition status.",
     "Network or transient failures may differ by user location.",
@@ -81,14 +74,14 @@
       "declaredFormat": "pdf",
       "sourceUrl": "https://ncdip.moh.gov.jm/resources/",
       "result": {
-        "state": "http_error",
-        "http": 403,
+        "state": "verified_pdf",
+        "http": 200,
         "url": "https://ncdip.moh.gov.jm/download/4259/",
         "finalUrl": "https://ncdip.moh.gov.jm/download/4259/",
-        "contentType": "text/html; charset=utf-8",
-        "pdfSignature": false,
+        "contentType": "application/pdf",
+        "pdfSignature": true,
         "cors": "",
-        "xFrameOptions": "SAMEORIGIN",
+        "xFrameOptions": "",
         "frameAncestorsRestricted": false,
         "byteCountHeader": ""
       },
@@ -101,14 +94,14 @@
       "declaredFormat": "pdf",
       "sourceUrl": "https://ncdip.moh.gov.jm/resources/",
       "result": {
-        "state": "http_error",
-        "http": 403,
+        "state": "verified_pdf",
+        "http": 200,
         "url": "https://ncdip.moh.gov.jm/download/4262/",
         "finalUrl": "https://ncdip.moh.gov.jm/download/4262/",
-        "contentType": "text/html; charset=utf-8",
-        "pdfSignature": false,
+        "contentType": "application/pdf",
+        "pdfSignature": true,
         "cors": "",
-        "xFrameOptions": "SAMEORIGIN",
+        "xFrameOptions": "",
         "frameAncestorsRestricted": false,
         "byteCountHeader": ""
       },
@@ -121,14 +114,14 @@
       "declaredFormat": "pdf",
       "sourceUrl": "https://ncdip.moh.gov.jm/resources/",
       "result": {
-        "state": "http_error",
-        "http": 403,
+        "state": "verified_pdf",
+        "http": 200,
         "url": "https://ncdip.moh.gov.jm/download/4291/",
         "finalUrl": "https://ncdip.moh.gov.jm/download/4291/",
-        "contentType": "text/html; charset=utf-8",
-        "pdfSignature": false,
+        "contentType": "application/pdf",
+        "pdfSignature": true,
         "cors": "",
-        "xFrameOptions": "SAMEORIGIN",
+        "xFrameOptions": "",
         "frameAncestorsRestricted": false,
         "byteCountHeader": ""
       },
@@ -141,14 +134,14 @@
       "declaredFormat": "pdf",
       "sourceUrl": "https://ncdip.moh.gov.jm/resources/",
       "result": {
-        "state": "http_error",
-        "http": 403,
+        "state": "verified_pdf",
+        "http": 200,
         "url": "https://ncdip.moh.gov.jm/download/4243/",
         "finalUrl": "https://ncdip.moh.gov.jm/download/4243/",
-        "contentType": "text/html; charset=utf-8",
-        "pdfSignature": false,
+        "contentType": "application/pdf",
+        "pdfSignature": true,
         "cors": "",
-        "xFrameOptions": "SAMEORIGIN",
+        "xFrameOptions": "",
         "frameAncestorsRestricted": false,
         "byteCountHeader": ""
       },
@@ -161,14 +154,14 @@
       "declaredFormat": "pdf",
       "sourceUrl": "https://ncdip.moh.gov.jm/resources/",
       "result": {
-        "state": "http_error",
-        "http": 403,
+        "state": "verified_pdf",
+        "http": 200,
         "url": "https://ncdip.moh.gov.jm/download/4248/",
         "finalUrl": "https://ncdip.moh.gov.jm/download/4248/",
-        "contentType": "text/html; charset=utf-8",
-        "pdfSignature": false,
+        "contentType": "application/pdf",
+        "pdfSignature": true,
         "cors": "",
-        "xFrameOptions": "SAMEORIGIN",
+        "xFrameOptions": "",
         "frameAncestorsRestricted": false,
         "byteCountHeader": ""
       },
@@ -914,14 +907,14 @@
       "declaredFormat": "pdf",
       "sourceUrl": "https://ncdip.moh.gov.jm/resources/",
       "result": {
-        "state": "http_error",
-        "http": 403,
+        "state": "verified_pdf",
+        "http": 200,
         "url": "https://ncdip.moh.gov.jm/download/4297/",
         "finalUrl": "https://ncdip.moh.gov.jm/download/4297/",
-        "contentType": "text/html; charset=utf-8",
-        "pdfSignature": false,
+        "contentType": "application/pdf",
+        "pdfSignature": true,
         "cors": "",
-        "xFrameOptions": "SAMEORIGIN",
+        "xFrameOptions": "",
         "frameAncestorsRestricted": false,
         "byteCountHeader": ""
       },
@@ -934,14 +927,14 @@
       "declaredFormat": "pdf",
       "sourceUrl": "https://ncdip.moh.gov.jm/resources/",
       "result": {
-        "state": "http_error",
-        "http": 403,
+        "state": "verified_pdf",
+        "http": 200,
         "url": "https://ncdip.moh.gov.jm/download/4283/",
         "finalUrl": "https://ncdip.moh.gov.jm/download/4283/",
-        "contentType": "text/html; charset=utf-8",
-        "pdfSignature": false,
+        "contentType": "application/pdf",
+        "pdfSignature": true,
         "cors": "",
-        "xFrameOptions": "SAMEORIGIN",
+        "xFrameOptions": "",
         "frameAncestorsRestricted": false,
         "byteCountHeader": ""
       },
@@ -954,14 +947,14 @@
       "declaredFormat": "pdf",
       "sourceUrl": "https://ncdip.moh.gov.jm/resources/",
       "result": {
-        "state": "http_error",
-        "http": 403,
+        "state": "verified_pdf",
+        "http": 200,
         "url": "https://ncdip.moh.gov.jm/download/4288/",
         "finalUrl": "https://ncdip.moh.gov.jm/download/4288/",
-        "contentType": "text/html; charset=utf-8",
-        "pdfSignature": false,
+        "contentType": "application/pdf",
+        "pdfSignature": true,
         "cors": "",
-        "xFrameOptions": "SAMEORIGIN",
+        "xFrameOptions": "",
         "frameAncestorsRestricted": false,
         "byteCountHeader": ""
       },
@@ -1014,18 +1007,32 @@
       "declaredFormat": "page",
       "sourceUrl": "https://www.moh.gov.jm/mp-resources/",
       "result": {
-        "state": "http_error",
-        "http": 403,
+        "state": "html_page",
+        "http": 200,
         "url": "https://www.moh.gov.jm/guidelines/guidelines-for-short-term-volunteer-health-services/",
         "finalUrl": "https://www.moh.gov.jm/guidelines/guidelines-for-short-term-volunteer-health-services/",
         "contentType": "text/html; charset=utf-8",
         "pdfSignature": false,
         "cors": "",
-        "xFrameOptions": "SAMEORIGIN",
+        "xFrameOptions": "",
         "frameAncestorsRestricted": false,
         "byteCountHeader": ""
       },
-      "discoveredCandidates": []
+      "discoveredCandidates": [
+        {
+          "url": "https://www.moh.gov.jm/wp-content/uploads/2024/06/PROFESSIONAL-REGISTRATION-FOR-SHORT-TERM-VOLUNTEERS-updated.pdf",
+          "label": "Download the Short Term Volunteer Form",
+          "state": "verified_pdf",
+          "http": 200,
+          "finalUrl": "https://www.moh.gov.jm/wp-content/uploads/2024/06/PROFESSIONAL-REGISTRATION-FOR-SHORT-TERM-VOLUNTEERS-updated.pdf",
+          "contentType": "application/pdf",
+          "pdfSignature": true,
+          "cors": "",
+          "xFrameOptions": "",
+          "frameAncestorsRestricted": false,
+          "byteCountHeader": "137646"
+        }
+      ]
     },
     {
       "id": "expanded-17",
@@ -1074,14 +1081,14 @@
       "declaredFormat": "page",
       "sourceUrl": "https://www.moh.gov.jm/mp-resources/",
       "result": {
-        "state": "http_error",
-        "http": 403,
+        "state": "html_page",
+        "http": 200,
         "url": "https://www.moh.gov.jm/physical-activity/",
         "finalUrl": "https://www.moh.gov.jm/physical-activity/",
         "contentType": "text/html; charset=utf-8",
         "pdfSignature": false,
         "cors": "",
-        "xFrameOptions": "SAMEORIGIN",
+        "xFrameOptions": "",
         "frameAncestorsRestricted": false,
         "byteCountHeader": ""
       },
@@ -1094,18 +1101,115 @@
       "declaredFormat": "page",
       "sourceUrl": "https://www.moh.gov.jm/mp-resources/",
       "result": {
-        "state": "http_error",
-        "http": 403,
+        "state": "html_page",
+        "http": 200,
         "url": "https://www.moh.gov.jm/coronavirus-disease-covid19/covid-19-resources-and-protocols/",
         "finalUrl": "https://www.moh.gov.jm/coronavirus-disease-covid19/covid-19-resources-and-protocols/",
         "contentType": "text/html; charset=utf-8",
         "pdfSignature": false,
         "cors": "",
-        "xFrameOptions": "SAMEORIGIN",
+        "xFrameOptions": "",
         "frameAncestorsRestricted": false,
         "byteCountHeader": ""
       },
-      "discoveredCandidates": []
+      "discoveredCandidates": [
+        {
+          "url": "https://www.moh.gov.jm/wp-content/uploads/2021/02/Interim-COVID-19-Vaccine-Plan.pdf",
+          "label": "Interim COVID-19 Vaccine Plan"
+        },
+        {
+          "url": "https://www.moh.gov.jm/wp-content/uploads/2020/04/2019nCoV-COVID-19-Clinical-Management-Guidelines-V2.pdf",
+          "label": "Clinical Management of Severe Acute Respiratory Infection when Novel Coronavirus (COVID-19) Infection is Suspected"
+        },
+        {
+          "url": "https://www.moh.gov.jm/wp-content/uploads/2020/04/Isolation-Process-Flow.pdf",
+          "label": "Isolation Process Flow for COVID-19"
+        },
+        {
+          "url": "https://www.moh.gov.jm/wp-content/uploads/2020/04/Keeping-Seniors-Healthy-March-2020.pdf",
+          "label": "Keeping Seniors Healthy during the COVID-19\nOutbreak"
+        },
+        {
+          "url": "https://www.moh.gov.jm/wp-content/uploads/2020/08/COVID19RISK_OBSERVER_FP-copy.pdf",
+          "label": "Know Your Risk During COVID-19"
+        },
+        {
+          "url": "https://www.moh.gov.jm/wp-content/uploads/2020/04/Guidelines-on-the-Handling-of-Bodies-March-19-2020.pdf",
+          "label": "Guidelines for the Handling of Dead Bodies for Owners\n/ Operators of Funeral Home Establishments"
+        },
+        {
+          "url": "https://www.moh.gov.jm/wp-content/uploads/2020/04/Wearing-Masks-Amended-Version.pdf",
+          "label": "Important Things to Know About Wearing a Mask"
+        },
+        {
+          "url": "https://www.moh.gov.jm/wp-content/uploads/2020/05/BPO-self-assessment-tool-revised-May-2020-V2.pdf",
+          "label": "COVID-19 SEZ BPO Daily Self-Assessment and Compliance\nReport"
+        },
+        {
+          "url": "https://www.moh.gov.jm/wp-content/uploads/2020/04/Inspection-Tool-for-BPO-April-28-2020-V5.pdf",
+          "label": "Public Health Inspection Checklist for Business\nProcess Operations in light of COVID-19"
+        },
+        {
+          "url": "https://www.moh.gov.jm/wp-content/uploads/2020/04/Environmental-Health-Guidelines-and-Procedures-for-GSS_BPO-April-28-2020.pdf",
+          "label": "Environmental Health Guidelines and Procedures for\nGlobal Services Sector (GSS) / Business Process Outsourcing (BPO) Revised Guidance for\nCO"
+        },
+        {
+          "url": "https://www.moh.gov.jm/wp-content/uploads/2020/04/Disinfection-of-Public-Places-Guidelines-V1.pdf",
+          "label": "Environmental Health Guidelines for the Cleaning and\nDisinfection of Public Places (COVID-19)"
+        },
+        {
+          "url": "https://www.moh.gov.jm/wp-content/uploads/2020/05/Checklist-for-Nursing-Homes-and-Health-Care-Institutions-_May-2020-.pdf",
+          "label": "Public Health Inspection Checklist for Healthcare\nInstitutions/ Nursing Homes/Infirmaries in light of COVID-19"
+        },
+        {
+          "url": "https://www.moh.gov.jm/wp-content/uploads/2020/05/Environmental-Health-considerations-for-Health-Care-Institutions-_Nursing-Homes-Final-May-2020.pdf",
+          "label": "Environmental Cleaning and Sanitation Guidelines for\nHealth Care Institutions /Nursing Homes / Infirmaries  (COVID-19 and other infectious\nd"
+        },
+        {
+          "url": "https://www.moh.gov.jm/wp-content/uploads/2020/05/Health-Care-Institutions_Self-Assessment-Tool-Draft-May-2020-.pdf",
+          "label": "COVID-19 Health Care Institutions/ Nursing Homes/\nInfirmaries Daily Self-Assessment and Compliance Report"
+        },
+        {
+          "url": "https://www.moh.gov.jm/wp-content/uploads/2020/05/SOP_Environmental-Health-InspectionsAssessments_HCF_NHs_2.pdf",
+          "label": "Standard Operating Procedures for the Inspection of\nHealthcare Facilities and Nursing Homes/Infirmaries"
+        },
+        {
+          "url": "https://www.moh.gov.jm/wp-content/uploads/2020/05/Inspection-Checklist-for-Public-Facilities-and-Workplaces_COVID_19_edits.pdf",
+          "label": "Public Health Inspection Checklist for Workplaces,\nPublic Facilities /Spaces – COVID-19"
+        },
+        {
+          "url": "https://www.moh.gov.jm/wp-content/uploads/2020/05/Self-Assessment-Checklist-for-Public-Facilities-and-Workplaces_COVID_19_edit.pdf",
+          "label": "Self-assessment Checklist for Workplaces, Public\nFacilities /Spaces – COVID-19"
+        },
+        {
+          "url": "https://www.moh.gov.jm/wp-content/uploads/2020/05/COVID-19-ENVIRONMENTAL-HEALTH-GUIDELINES-FOR-THE-HOSPITALITY-INDUSTRIY-1.pdf",
+          "label": "Environmental Health Interim Guidelines for the\nHospitality Industry: COVID-19"
+        },
+        {
+          "url": "https://www.moh.gov.jm/wp-content/uploads/2020/10/MOH_CORONAVIRUS_2020_b.pdf",
+          "label": "Interim Guidance for COVID-19 – Recommendations for\nInfection, Prevention And Control for Employers"
+        },
+        {
+          "url": "https://www.moh.gov.jm/wp-content/uploads/2022/01/2022_FINAL_CMO_MOHW-COVID-19-FINAL-Discharge-Protocol-from-COVID-Isolation-Facilities-V-8.3-Jan-11-2022.pdf",
+          "label": "Discharge\nProtocol from COVID Isolation Facilities"
+        },
+        {
+          "url": "https://www.moh.gov.jm/wp-content/uploads/2022/01/2022_FINAL_CMO_Managment-of-COVID19-exposure-in-a-health-setting-version-2-jan-12-2022-2-1.pdf",
+          "label": "Management of COVID-19 Exposure in a Health Setting"
+        },
+        {
+          "url": "https://www.moh.gov.jm/wp-content/uploads/2020/04/MOHW-Cruise-Ship-Requirements-Feb-28-2020.pdf",
+          "label": "Interim Requirements and Recommendations for Vessels\nRequesting Landing Privileges in Jamaica_1"
+        },
+        {
+          "url": "https://www.moh.gov.jm/wp-content/uploads/2020/10/COVID-19_SurveillanceProtocol_updated-Sept-15-2020_V19.pdf",
+          "label": "COVID-19 Surveillance Protocol"
+        },
+        {
+          "url": "https://www.moh.gov.jm/wp-content/uploads/2020/04/Oral-Health-Document-What-Members-of-the-Dental-Team-Need-to-Know-About-COVID-19.pdf",
+          "label": "Coronxiety the Big Thing? Guidance to the Dental\nTeam"
+        }
+      ]
     },
     {
       "id": "expanded-21",
@@ -1114,14 +1218,14 @@
       "declaredFormat": "page",
       "sourceUrl": "https://www.moh.gov.jm/mp-resources/",
       "result": {
-        "state": "http_error",
-        "http": 403,
+        "state": "html_page",
+        "http": 200,
         "url": "https://www.moh.gov.jm/mental-health-unit/",
         "finalUrl": "https://www.moh.gov.jm/mental-health-unit/",
         "contentType": "text/html; charset=utf-8",
         "pdfSignature": false,
         "cors": "",
-        "xFrameOptions": "SAMEORIGIN",
+        "xFrameOptions": "",
         "frameAncestorsRestricted": false,
         "byteCountHeader": ""
       },
@@ -1134,14 +1238,14 @@
       "declaredFormat": "page",
       "sourceUrl": "https://www.moh.gov.jm/mp-resources/",
       "result": {
-        "state": "http_error",
-        "http": 403,
+        "state": "html_page",
+        "http": 200,
         "url": "https://www.moh.gov.jm/technical-services-division/environment-health-unit/",
         "finalUrl": "https://www.moh.gov.jm/technical-services-division/environment-health-unit/",
         "contentType": "text/html; charset=utf-8",
         "pdfSignature": false,
         "cors": "",
-        "xFrameOptions": "SAMEORIGIN",
+        "xFrameOptions": "",
         "frameAncestorsRestricted": false,
         "byteCountHeader": ""
       },
@@ -1394,14 +1498,14 @@
       "declaredFormat": "pdf",
       "sourceUrl": "https://ncdip.moh.gov.jm/resources/",
       "result": {
-        "state": "http_error",
-        "http": 403,
+        "state": "unknown_response",
+        "http": 200,
         "url": "https://ncdip.moh.gov.jm/download/3520/",
         "finalUrl": "https://ncdip.moh.gov.jm/download/3520/",
-        "contentType": "text/html; charset=utf-8",
+        "contentType": "image/png",
         "pdfSignature": false,
         "cors": "",
-        "xFrameOptions": "SAMEORIGIN",
+        "xFrameOptions": "",
         "frameAncestorsRestricted": false,
         "byteCountHeader": ""
       },
@@ -1414,14 +1518,14 @@
       "declaredFormat": "pdf",
       "sourceUrl": "https://ncdip.moh.gov.jm/resources/",
       "result": {
-        "state": "http_error",
-        "http": 403,
+        "state": "verified_pdf",
+        "http": 200,
         "url": "https://ncdip.moh.gov.jm/download/4279/",
         "finalUrl": "https://ncdip.moh.gov.jm/download/4279/",
-        "contentType": "text/html; charset=utf-8",
-        "pdfSignature": false,
+        "contentType": "application/pdf",
+        "pdfSignature": true,
         "cors": "",
-        "xFrameOptions": "SAMEORIGIN",
+        "xFrameOptions": "",
         "frameAncestorsRestricted": false,
         "byteCountHeader": ""
       },
@@ -1434,14 +1538,14 @@
       "declaredFormat": "pdf",
       "sourceUrl": "https://ncdip.moh.gov.jm/resources/",
       "result": {
-        "state": "http_error",
-        "http": 403,
+        "state": "verified_pdf",
+        "http": 200,
         "url": "https://ncdip.moh.gov.jm/download/1324/",
         "finalUrl": "https://ncdip.moh.gov.jm/download/1324/",
-        "contentType": "text/html; charset=utf-8",
-        "pdfSignature": false,
+        "contentType": "application/pdf",
+        "pdfSignature": true,
         "cors": "",
-        "xFrameOptions": "SAMEORIGIN",
+        "xFrameOptions": "",
         "frameAncestorsRestricted": false,
         "byteCountHeader": ""
       },
