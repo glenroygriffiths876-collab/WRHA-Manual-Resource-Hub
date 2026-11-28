@@ -20,6 +20,12 @@ for(const [id,entry] of Object.entries(library)){
  if(!/^[A-Za-z0-9_-]+$/.test(id)||entry.path!=='documents/library/'+id+'.pdf'||!entry.recordUrl||!entry.edition||!Number.isInteger(entry.pages)||entry.pages<1||!(/^[0-9a-f]{64}$/.test(entry.sha256||''))){errors.push('Invalid local entry: '+id);continue;}
  const p=check(entry.path);if(!p)continue;
  const b=fs.readFileSync(p);if(!b.subarray(0,1024).includes(Buffer.from('%PDF-'))||crypto.createHash('sha256').update(b).digest('hex')!==entry.sha256)errors.push('Invalid PDF or checksum mismatch: '+id);
+ try {
+  const info=execFileSync('pdfinfo',[p],{encoding:'utf8',timeout:15000,maxBuffer:1024*1024});
+  const pages=Number(info.match(/^Pages:\s*(\d+)/m)?.[1]);
+  if(!Number.isInteger(pages)||pages!==entry.pages)errors.push('PDF page count mismatch or unreadable PDF: '+id+' expected '+entry.pages+' actual '+pages);
+ } catch(err) {errors.push('PDF parser could not read locally hosted document: '+id+' '+String(err.message).slice(0,160));}
+
 }
 
 const runtimeScripts=['data.js','catalog-extra.js','document-overrides.js','establishment-resource.js','deep-manual-sources.js','reader-sources.js','catalog-deep-audit-20261117.js','legal-source-routes.js','document-library-manifest.js','stable-document-routes.js'];
