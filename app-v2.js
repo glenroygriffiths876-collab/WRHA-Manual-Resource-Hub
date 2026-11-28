@@ -215,7 +215,7 @@ $('roleSummaryStrip').innerHTML='<div><strong>'+rhaCount+'</strong><span>RHA tit
 function verificationLabel(r){return r.verificationTier==='C'?'2026 Civil Service Order — Ministry post':'Official RHA title — document verified';}
 function verificationBadge(r){return '';}
 function makeSourceLink(r){
- return (r.source||[]).map(e=>{
+ return (r.source||[]).filter(e=>!(/srha\.gov\.jm/i.test(e.url||'')||e.authority==='SRHA')).map(e=>{
   const meta=[e.authority,e.kind,e.grade?'Code '+e.grade:null,e.physicalPage?'PDF page '+e.physicalPage:null,e.sourceDate||null].filter(Boolean).join(' · ');
   return '<a class="role-source-link" href="'+esc(e.url)+'" target="_blank" rel="noopener"><strong>'+esc(e.sourceTitle||r.title)+'</strong><span>'+esc(meta)+' · Open primary government source ↗</span></a>';
  }).join('');
@@ -237,7 +237,7 @@ function openRole(r){
  }else{
   out+='<section class="role-proof-section"><h3>Role information</h3><p>Responsibilities and qualifications may vary by position and employer.</p></section>';
  }
- out+='<section class="role-proof-section"><h3>Official documents</h3>'+makeSourceLink(r)+'</section>';
+ const publicSources=makeSourceLink(r);if(publicSources)out+='<section class="role-proof-section"><h3>Official documents</h3>'+publicSources+'</section>';
  
  $('roleDetailBody').innerHTML=out;
  $('roleDialog').showModal();
