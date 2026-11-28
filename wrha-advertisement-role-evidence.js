@@ -1,0 +1,21 @@
+/* Duties taken from published WRHA recruitment advertisements (historical or current).
+   Source URLs are internal evidence only; the Roles & Functions UI does not link them.
+   Exact title/grade matching prevents duties from leaking to a different seniority level. */
+(function(){'use strict';const D=window.WRHA_DATA;if(!D?.roleGroups)return;
+const evidence=[
+{title:'Administrative Assistant',grade:'GMG/AM 2',url:'https://www.wrha.gov.jm/wp-content/uploads/2026/11/Advert-for-Admin-Assistant-FPGH.pdf',duties:'Maintains filing and confidential records; prepares routine correspondence, meeting agendas and minutes; manages office supplies and purchase requisitions; maintains equipment servicing registers; assists with budget monitoring, leave administration and performance-evaluation coordination.',qualifications:'Associate Degree in Business Administration or related field and at least two years of similar experience; OR MIND Certificate in Administrative Management Level 2 and at least two years of similar experience.',reportsTo:'Maintenance Manager'},
+{title:'Human Resource Officer',grade:'GMG/AM 4',url:'https://www.wrha.gov.jm/wp-content/uploads/2026/03/Advert-for-Human-Resource-Officer-EmployeeRelations-March-2026_compressed.pdf',duties:'Supports employee-relations administration, disciplinary hearings, mediation, union meetings and boards of enquiry; helps investigate matters, prepare charge letters and case files, coordinate participants, and record proceedings.',reportsTo:'Manager, Employee Relations & Staff Wellbeing'},
+{title:'Artisan General',grade:'LMO/TS 4',url:'https://www.wrha.gov.jm/wp-content/uploads/2026/11/Advert-Artisan-General-1.pdf',duties:'Carries out minor carpentry, masonry, painting and metal fabrication; repairs doors, windows, tiles, furniture and fixtures; installs partitions, ramps and signage; reports defects and safety hazards.',qualifications:'HEART NVQ-J Level 2 certificates in General Construction and Carpentry & Joinery, plus at least two years of similar experience.',reportsTo:'Senior Maintenance Officer'},
+{title:'Hospital Attendant',grade:'HSC/HS 1',url:'https://www.wrha.gov.jm/wp-content/uploads/2026/11/Advert-for-Hospital-Attendant-FPGH-1.pdf',duties:'In the advertised dietary-service assignment: delivers meals to wards and pantries; assists with food preparation, food-supply handling, kitchen equipment sanitation, waste disposal and cleaning of food-service areas.',qualifications:'High School/Secondary School Leaving Certificate; valid Food Handlers Permit; one year of working experience.',reportsTo:'Assistant Dietitian'},
+{title:'Supervisor Hospital Attendant',grade:'HSC/HS 3',url:'https://www.wrha.gov.jm/wp-content/uploads/2026/09/WCAH-Advert-Supervisor-Hospital-Attendant.pdf',duties:'Supervises hospital attendant shifts, rosters and attendance; inspects cleanliness and sanitation; monitors linen handling and equipment safety; submits reports, supports coaching and staff performance administration.',reportsTo:'Hospital Administrator'},
+{title:'Artisan 3 – Plumber',grade:'LMO/TS 4',url:'https://www.wrha.gov.jm/wp-content/uploads/2026/08/WCAH-Advertisment-Plumber.pdf',duties:'Installs, inspects, maintains and repairs plumbing, water and sewage systems; responds to work orders and emergencies; maintains pumps and fire-water equipment; checks code compliance and reports hazards.',reportsTo:'Senior Plumber'}
+];
+const norm=s=>String(s||'').toLowerCase().replace(/[^a-z0-9]+/g,'');
+let matched=0,missing=[];
+for(const e of evidence){
+ const rows=D.roleGroups.flatMap(g=>g.roles).filter(r=>norm(r.title)===norm(e.title)&&norm(r.classification)===norm(e.grade));
+ if(!rows.length){missing.push(e.title+' ('+e.grade+')');continue}
+ for(const r of rows){r.documentedResponsibilities=e.duties;if(e.qualifications)r.verifiedQualifications=e.qualifications;if(e.reportsTo)r.verifiedReportsTo=e.reportsTo;r.source=r.source||[];if(!r.source.some(s=>s.url===e.url))r.source.push({authority:'WRHA',url:e.url,kind:'full-job-advertisement',grade:e.grade,sourceTitle:e.title,sourceDate:'2026'});matched++}
+}
+D.wrhaAdvertisementEnrichment={matched,missing,reviewed:evidence.length};
+})();
