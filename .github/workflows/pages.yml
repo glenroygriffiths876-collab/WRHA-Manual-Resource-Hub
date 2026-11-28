@@ -19,6 +19,15 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: Generate full manual edition audit
+        run: node scripts/audit-manual-editions.mjs
+      - name: Upload edition audit register
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: manual-edition-audit
+          path: audits/manual-edition-audit.*
+          if-no-files-found: warn
       - name: Validate application files and catalogues
         run: node audit.mjs
       - name: Install browserless DOM test dependencies
