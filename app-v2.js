@@ -14,7 +14,7 @@ const accessRank=d=>availability?.priority(d)??4;
 const byAccess=(a,b)=>accessRank(a)-accessRank(b);
 let current='home',manualLimit=18,lawLimit=18,facLimit=36,roleLimit=36,activeCombined=false;
 const dcount=D.roleGroups.reduce((sum,g)=>sum+g.roles.length,0);
-const stats=[['▤',allDocs.length,'Source-linked resources'],['⚖',laws.length,'Legislation records'],['⌖',D.facilities.length,'Facility entries (partial)'],['♧',dcount,'Role/function profiles']];
+const stats=[['▤',allDocs.length,'Source-linked resources'],['⚖',laws.length,'Legislation records'],['⌖',D.facilities.length,'Facility entries'],['♧',dcount,'Role/function profiles']];
 $('stats').innerHTML=stats.map(x=>'<div class="stat"><span class="stat-icon">'+x[0]+'</span><div><strong>'+x[1]+'</strong><small>'+esc(x[2])+'</small></div></div>').join('');
 function setView(name,scroll=true){
  const previous=current;current=pgs.includes(name)?name:'home';
@@ -259,7 +259,8 @@ $('closeRole').addEventListener('click',()=>$('roleDialog').close());
 $('roleDialog').addEventListener('click',e=>{if(e.target===$('roleDialog'))$('roleDialog').close()});
 filterRoles();
 
-/* Reset to the landing page once after each application release. */
-const release='2026-11-17-jasdis-library-2';let newRelease=true;try{newRelease=localStorage.getItem('wrha-home-release')!==release;localStorage.setItem('wrha-home-release',release)}catch(_){}
-if(newRelease){try{history.scrollRestoration='manual'}catch(_){}setView('home',false);window.scrollTo(0,0)}else setView(location.hash.slice(1)||'home',false);
+/* Every fresh load or reload begins at Overview. In-session navigation still works. */
+try{history.scrollRestoration='manual'}catch(_){}
+setView('home',false);
+window.scrollTo(0,0);
 })();
