@@ -1,0 +1,69 @@
+{
+  "reviewedOn": "2026-11-28",
+  "scope": "Manual discovery and gap triage; candidates are not automatically public catalogue entries",
+  "sources": [
+    {
+      "publisher": "MOHW Resource Centre",
+      "url": "https://www.moh.gov.jm/wp-content/uploads/2023/05/Register-Guidelines-Manual-Policies-and-Protocols-MOHW-2022.pdf",
+      "note": "2022 register is a historical discovery checklist, not currentness proof"
+    },
+    {
+      "publisher": "MOHW professional resources",
+      "url": "https://www.moh.gov.jm/mp-resources/"
+    },
+    {
+      "publisher": "MOHW NCD programme",
+      "url": "https://ncdip.moh.gov.jm/resources/"
+    },
+    {
+      "publisher": "National HIV/STI/TB Programme",
+      "url": "https://hstu.moh.gov.jm/media/manuals/"
+    },
+    {
+      "publisher": "MOHW physical activity manuals",
+      "url": "https://www.moh.gov.jm/manuals/"
+    }
+  ],
+  "candidates": [
+    {
+      "title": "Policies, Procedures and Protocols Manual for Neonatal Care Units (2026 revision)",
+      "category": "Maternal, Newborn and Child Health",
+      "source": "https://www.moh.gov.jm/neonatal-care-strengthened-with-comprehensive-update-of-manual/",
+      "status": "publisher-confirmed revised manual; full public PDF and catalogue coverage require verification",
+      "action": "locate official PDF and check edition before inclusion"
+    },
+    {
+      "title": "Emergency Obstetrics Protocols (2026)",
+      "category": "Maternal, Newborn and Child Health",
+      "source": "https://www.moh.gov.jm/health-ministry-raises-standard-of-maternal-care-with-new-emergency-obstetrics-protocols/",
+      "status": "publisher-announced; confirm exact document and public download",
+      "action": "verify published protocol before inclusion"
+    },
+    {
+      "title": "Patient Transfer Manual",
+      "category": "Hospital and Emergency Services",
+      "source": "https://www.moh.gov.jm/mp-resources/",
+      "status": "publisher lists title; edition and local PDF availability require verification",
+      "action": "locate PDF and compare with catalogue"
+    },
+    {
+      "title": "Physical Activity Guide for Medical Practitioners",
+      "category": "NCD Prevention and Wellness",
+      "source": "https://www.moh.gov.jm/manuals/",
+      "status": "publisher lists guide; edition and local PDF availability require verification",
+      "action": "locate PDF and compare with catalogue"
+    },
+    {
+      "title": "Physical Activity Guide for Pregnancy",
+      "category": "Maternal Health and Wellness",
+      "source": "https://www.moh.gov.jm/manuals/",
+      "status": "publisher lists guide; edition and local PDF availability require verification",
+      "action": "locate PDF and compare with catalogue"
+    }
+  ],
+  "rules": [
+    "Do not publish a discovery candidate as a verified current manual until edition, full document, and replacement status are checked.",
+    "Do not mistake a press release or catalogue title for the actual PDF.",
+    "Keep amendments and supplements when applicable; remove confirmed full superseded editions from public search."
+  ]
+}
