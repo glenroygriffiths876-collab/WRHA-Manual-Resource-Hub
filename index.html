@@ -320,6 +320,17 @@ html.wrha-a-spacing :is(p,li,button,a,label,td,th){line-height:1.65!important;le
 html.wrha-a-motion *,html.wrha-a-motion *::before,html.wrha-a-motion *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
 html.wrha-a-contrast :is(body,header,main,aside,section,article,nav,dialog,div,button,input,select,textarea,a,p,span,h1,h2,h3,h4,li,td,th){color:#fff!important;background-color:#111!important;border-color:#fff!important;text-shadow:none!important;box-shadow:none!important}html.wrha-a-contrast a{text-decoration:underline!important}html.wrha-a-contrast :focus-visible{outline-color:#ffeb3b!important}
 html.wrha-a-targets :is(button,input,select,textarea){min-height:44px!important}html.wrha-a-links a{text-decoration:underline!important;text-underline-offset:.2em}
+html.wrha-a-contrast body{color-scheme:dark}
+html.wrha-a-contrast body :where(*):not(svg,svg *,canvas,img,video,iframe){color:#fff!important;-webkit-text-fill-color:currentColor!important;text-shadow:none!important;opacity:1!important}
+html.wrha-a-contrast body :is(a,a *,em,strong,.eyebrow,.text-link,.page-icon){color:#ffeb70!important;-webkit-text-fill-color:currentColor!important}
+html.wrha-a-contrast body :is(button,input,select,textarea,option,dialog,article,section,header,nav,aside,main,[role="button"],[role="tab"],[role="menuitem"]){background:#111!important;color:#fff!important;border-color:#ddd!important}
+html.wrha-a-contrast body :is(button,a,[role="tab"]):is(:hover,:focus-visible,[aria-selected="true"],[aria-current="page"],[aria-pressed="true"],.active),html.wrha-a-contrast body :is(button,a,[role="tab"]):is(:hover,:focus-visible,[aria-selected="true"],[aria-current="page"],[aria-pressed="true"],.active) *{background:#ffeb70!important;color:#111!important;-webkit-text-fill-color:currentColor!important}
+html.wrha-a-contrast body :is(input,textarea)::placeholder{color:#ddd!important;opacity:1}
+html.wrha-a-contrast body :is(input[type="checkbox"],input[type="radio"]){accent-color:#ffeb70}
+html.wrha-a-contrast body :is(h1,h2,h3,h4,h5,h6,p,li,label,small,summary,dt,dd,th,td,span,em,strong){background-image:none!important}
+html.wrha-a-contrast body :is(button,a) svg{color:inherit!important}
+html.wrha-a-contrast body :focus-visible{outline:3px solid #ffeb70!important;outline-offset:3px!important}
+html.wrha-a-contrast body :is([disabled],[aria-disabled="true"]){color:#bbb!important}
 #wrhaSkip{position:fixed;top:4px;left:4px;z-index:99999;background:#fff;color:#123;padding:12px;transform:translateY(-160%)}#wrhaSkip:focus{transform:none}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 </style>
