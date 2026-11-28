@@ -387,6 +387,7 @@ window.WRHA_DATA={
     }
   ],
   "facilities": 
+[
 {"id":"hospital-1","name":"Cornwall Regional Hospital","parish":"St. James","rha":"WRHA","type":"Hospital","phone":"876-952-5100","address":"","source":"https://www.wrha.gov.jm/contact-us/","locationVerified":false,"scope":"Public hospital directory; confirm current services with the authority"},
 {"id":"hospital-2","name":"Noel Holmes Hospital","parish":"Hanover","rha":"WRHA","type":"Hospital","phone":"876-956-2540","address":"","source":"https://www.wrha.gov.jm/contact-us/","locationVerified":false,"scope":"Public hospital directory; confirm current services with the authority"},
 {"id":"hospital-3","name":"Falmouth Public General Hospital","parish":"Trelawny","rha":"WRHA","type":"Hospital","phone":"876-954-3250","address":"","source":"https://www.wrha.gov.jm/contact-us/","locationVerified":false,"scope":"Public hospital directory; confirm current services with the authority"},
@@ -410,7 +411,7 @@ window.WRHA_DATA={
 {"id":"hospital-21","name":"Sir John Golding Rehabilitation Centre","parish":"St. Andrew","rha":"SERHA","type":"Hospital","phone":"","address":"","source":"https://www.moh.gov.jm/wp-content/uploads/2023/05/Primary%20%26%20Secondary%20Care%20Model%20for%20Jamaica-%20Print%20Ready.pdf","locationVerified":false,"scope":"Public hospital directory; confirm current services with the authority"},
 {"id":"hospital-22","name":"Spanish Town Hospital","parish":"St. Catherine","rha":"SERHA","type":"Hospital","phone":"","address":"","source":"https://www.moh.gov.jm/wp-content/uploads/2023/05/Primary%20%26%20Secondary%20Care%20Model%20for%20Jamaica-%20Print%20Ready.pdf","locationVerified":false,"scope":"Public hospital directory; confirm current services with the authority"},
 {"id":"hospital-23","name":"Linstead Hospital","parish":"St. Catherine","rha":"SERHA","type":"Hospital","phone":"","address":"","source":"https://www.moh.gov.jm/wp-content/uploads/2023/05/Primary%20%26%20Secondary%20Care%20Model%20for%20Jamaica-%20Print%20Ready.pdf","locationVerified":false,"scope":"Public hospital directory; confirm current services with the authority"},
-{"id":"hospital-24","name":"Princess Margaret Hospital","parish":"St. Thomas","rha":"SERHA","type":"Hospital","phone":"","address":"","source":"https://www.moh.gov.jm/wp-content/uploads/2023/05/Primary%20%26%20Secondary%20Care%20Model%20for%20Jamaica-%20Print%20Ready.pdf","locationVerified":false,"scope":"Public hospital directory; confirm current services with the authority"}, [
+{"id":"hospital-24","name":"Princess Margaret Hospital","parish":"St. Thomas","rha":"SERHA","type":"Hospital","phone":"","address":"","source":"https://www.moh.gov.jm/wp-content/uploads/2023/05/Primary%20%26%20Secondary%20Care%20Model%20for%20Jamaica-%20Print%20Ready.pdf","locationVerified":false,"scope":"Public hospital directory; confirm current services with the authority"},
     {
       "id": "f-1",
       "name": "Askenish Health Centre",
