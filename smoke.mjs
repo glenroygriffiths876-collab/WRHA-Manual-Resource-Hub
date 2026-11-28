@@ -23,7 +23,7 @@ w.eval(fs.readFileSync('srha-role-qualifications.js','utf8'));
 w.eval(fs.readFileSync('cross-region-role-consolidation.js','utf8'));
 w.eval(fs.readFileSync('wrha-advertisement-role-evidence.js','utf8'));
 w.eval(fs.readFileSync('role-function-overviews.js','utf8'));
-assert(w.WRHA_DATA.wrhaAdvertisementEnrichment.reviewed===9,'Nine WRHA vacancy sources reviewed');
+assert(w.WRHA_DATA.wrhaAdvertisementEnrichment.reviewed===10,'Ten WRHA vacancy sources reviewed');
 assert(w.WRHA_DATA.roleGroups.flatMap(g=>g.roles).every(r=>r.roleSummary&&r.roleSummary.trim()),'Every listed role must have a function summary');
 const originalManualCount=w.WRHA_DATA.manuals.length;
 w.eval(fs.readFileSync('current-editions.js','utf8'));
