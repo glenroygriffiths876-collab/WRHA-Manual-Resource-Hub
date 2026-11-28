@@ -227,11 +227,11 @@ function openRole(r){
  ['Exact published title',r.title],
  ['Classification',r.classification||'Not independently verified from the source'],
  ['Evidence category',verificationLabel(r)],
- ['Job purpose and duties',r.documentedResponsibilities||'Not included in the verified source record. No generic functions have been invented.'],
- ['Qualifications',r.verifiedQualifications||'Not confirmed from the individual verified job document.'],
- ['Reporting relationship',r.verifiedReportsTo||'Not confirmed in the verified job document.']
+ [r.roleSummaryBasis==='published-duty'?'Documented responsibilities':'Role overview',r.roleSummary||r.documentedResponsibilities||'Role information is being reviewed.'],
+ ['Qualifications',r.verifiedQualifications||'Position-specific qualifications are not yet documented in the available source.'],
+ ['Reporting relationship',r.verifiedReportsTo||'Reporting arrangements depend on the approved organisational structure.']
  ];
- let out='<div class="role-info-rows">'+fields.map(([label,value])=>'<div class="role-info-row"><span>'+esc(label)+'</span><p>'+esc(value)+'</p></div>').join('')+'</div>';
+ let out=(r.roleSummaryBasis==='title-based-general-overview'?'<p class="role-overview-note">General description of the role’s usual scope, not an official WRHA job description.</p>':'')+'<div class="role-info-rows">'+fields.map(([label,value])=>'<div class="role-info-row"><span>'+esc(label)+'</span><p>'+esc(value)+'</p></div>').join('')+'</div>';
  if(r.verificationTier==='C'){
   out+='<section class="role-proof-section"><h3>MOFPS Establishment evidence</h3><p>The linked 2026 PDF contains this exact Ministry position. '+(r.postIds?.length?'Published post number'+(r.postIds.length>1?'s':'')+': '+esc(r.postIds.join(', '))+'. ':'')+(r.sourcePage?'PDF page '+esc(r.sourcePage)+'. ':'')+'These are <strong>central-government</strong> establishment records; they do not establish an RHA post.</p></section>';
  }else{
@@ -244,11 +244,11 @@ function openRole(r){
 }
 function filterRoles(){
  const q=$('roleSearch').value.trim().toLowerCase(),grp=$('roleGroup').value,tier=$('roleVerification').value;
- const matches=roleRows.filter(r=>(!grp||r.group===grp)&&(!tier||r.verificationTier===tier)&&(!q||[r.title,r.classification,r.group,r.verificationLabel].join(' ').toLowerCase().includes(q)));
+ const matches=roleRows.filter(r=>(!grp||r.group===grp)&&(!tier||r.verificationTier===tier)&&(!q||[r.title,r.classification,r.group,r.roleSummary,r.verificationLabel].join(' ').toLowerCase().includes(q)));
  $('roleCount').textContent=matches.length+' healthcare positions'+(q?' matching your search':'');
  $('rolesGrid').innerHTML=matches.slice(0,roleLimit).map(r=>{
   const id='verified-role-'+(roleRows.indexOf(r)+1);
-  return '<article class="role-card"><span>'+esc(r.icon)+' '+esc(r.group)+'</span><div class="role-card-heading">'+verificationBadge(r)+(r.classification?'<span class="role-grade">'+esc(r.classification)+'</span>':'')+'</div><h3>'+esc(r.title)+'</h3><p>'+esc(r.documentedResponsibilities||'View duties and qualifications.')+'</p><button type="button" data-role-id="'+esc(id)+'" class="role-details-btn">View role details ↗</button></article>';
+  return '<article class="role-card"><span>'+esc(r.icon)+' '+esc(r.group)+'</span><div class="role-card-heading">'+verificationBadge(r)+(r.classification?'<span class="role-grade">'+esc(r.classification)+'</span>':'')+'</div><h3>'+esc(r.title)+'</h3><p>'+esc(r.roleSummary||r.documentedResponsibilities||'View role information.')+'</p><button type="button" data-role-id="'+esc(id)+'" class="role-details-btn">View role details ↗</button></article>';
  }).join('')||'<div class="empty-state">No verified positions match the current filters.</div>';
  $('rolesGrid').querySelectorAll('[data-role-id]').forEach(button=>button.addEventListener('click',()=>openRole(roleById.get(button.dataset.roleId))));
  $('moreRoles').hidden=matches.length<=roleLimit;
