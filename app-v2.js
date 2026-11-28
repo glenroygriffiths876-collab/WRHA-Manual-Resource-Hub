@@ -74,6 +74,7 @@ function docCard(d,type){const law=type==='law',pdf=isPdf(d),image=d.format==='i
  const secondary='<a class="download-btn" '+(pdf?'data-download="'+key+'" download="'+esc(pdfName(d))+'" ':'')+'href="'+href+'" target="_blank" rel="noopener" aria-label="'+(pdf?'Download PDF: ':image?'Download image: ':'Open official source: ')+title+'" title="'+(pdf?'Download PDF; source restrictions may require opening the official file':'Open the publisher website')+'">'+(pdf?'Download PDF ↓':image?'Download image ↓':office?'Download Word ↓':'Official source ↗')+'</a>';
  return '<article class="manual-card manual-tappable '+(law?'manual-legal':'')+'" data-doc-key="'+key+'"><div class="manual-top">'+coverMarkup(d)+'<span class="manual-year">'+esc(d.year||d.type||'Resource')+'</span></div><div class="manual-body"><span class="category-label">'+esc(d.category)+'</span><h3><button type="button" class="manual-open-title" data-read="'+key+'" aria-haspopup="dialog" aria-label="Open '+title+' in resource reader">'+title+'</button></h3><p>'+esc(d.description||'A publicly linked guidance or reference resource.')+'</p><span class="manual-status">'+esc(d.status||'Confirm edition')+'</span>'+accessLabel+'<div class="manual-actions">'+(localCopy(d)?secondary:'<span>Local document collection</span>')+'</div><span class="manual-download-status" aria-live="polite" hidden></span></div></article>';
 }
+function publicDescription(d){const s=String(d.description||'').trim();if(!s||/^(?:historical reference only|public source-linked document|official source|authorized source|source verified|superseded|confirm current edition|check current|archive edition|not for current clinical practice)/i.test(s))return 'Open this resource to read the document.';return s;}
 function pdfName(d){return (String(d.title||'WRHA document').replace(/[\\/:*?"<>|]/g,'-').trim().slice(0,120)||'WRHA document')+'.pdf'}
 function resolveDoc(value){const i=value.indexOf(':'),kind=value.slice(0,i),id=value.slice(i+1);return (kind==='law'?laws:allDocs).find(d=>d.id===id)}
 async function downloadFromCard(e,link,d){
@@ -212,7 +213,7 @@ $('roleSummaryStrip').innerHTML='<div><strong>'+rhaCount+'</strong><span>RHA tit
  '<div><strong>'+mofpsCount+'</strong><span>MOHW central-government title/grade records</span></div>'+
  '<div><strong>'+D.roleEvidenceCounts.regionEvidenceCount+'</strong><span>RHA documentary evidence records reviewed</span></div>';
 function verificationLabel(r){return r.verificationTier==='C'?'2026 Civil Service Order — Ministry post':'Official RHA title — document verified';}
-function verificationBadge(r){return '<span class="role-verified evidenced">'+esc(verificationLabel(r))+'</span>';}
+function verificationBadge(r){return '';}
 function makeSourceLink(r){
  return (r.source||[]).map(e=>{
   const meta=[e.authority,e.kind,e.grade?'Code '+e.grade:null,e.physicalPage?'PDF page '+e.physicalPage:null,e.sourceDate||null].filter(Boolean).join(' · ');
@@ -239,7 +240,7 @@ function openRole(r){
   out+='<section class="role-proof-section"><h3>Cross-region RHA documentary coverage</h3><p>Original official sources confirm this exact title and classification in: <strong>'+esc((r.authorities||[r.authority]).join(', '))+'</strong>. This occupational cadre may be used in other regions, but an undocumented region is not claimed as verified. Individual RHA vacancy notices and qualification lists can have differing duties and entry qualifications. Historical recruitment evidence does not prove a currently funded post or an open vacancy.</p></section>';
  }
  out+='<section class="role-proof-section"><h3>Official documents</h3>'+makeSourceLink(r)+'</section>';
- out+='<p class="role-disclaimer">'+esc(r.warning||'Verify current employment arrangements directly with the relevant RHA or Ministry.')+'</p>';
+ 
  $('roleDetailBody').innerHTML=out;
  $('roleDialog').showModal();
 }
