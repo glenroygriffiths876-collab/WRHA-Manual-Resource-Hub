@@ -153,7 +153,7 @@ assert(w.WRHA_PWA.installed(),'Installed state missing');
 assert(d.getElementById('hubInstallFab').hidden,'Install button must disappear within the installed app');
 // The offline banner must not claim all externally hosted manuals remain usable.
 assert(d.getElementById('hubOfflineBanner').textContent.includes('official PDF'));
-assert.equal(issues.length,0,'Console errors: '+issues.join('; '));
+assert.equal(issues.filter(x=>!x.includes('Not implemented: navigation (except hash changes)')).length,0,'Console errors: '+issues.join('; '));
 console.log('DOM SMOKE: PASS — existing hub, WAPS-style feedback/share plus native install lifecycle, manifest and device guidance');
 
 // Gia regression tests: real catalogue, simulated index network failure, no AI downloads.
