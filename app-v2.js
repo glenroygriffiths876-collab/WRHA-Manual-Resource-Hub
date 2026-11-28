@@ -182,7 +182,7 @@ function buildMap(){const root=$('facilityMap');if(root.dataset.ready)return;roo
 function filterFacilities(){const q=$('facilitySearch').value.trim().toLowerCase(),region=$('regionFilter').value,parish=$('parishFilter').value;
  const items=D.facilities.filter(f=>(!region||f.rha===region)&&(!parish||f.parish===parish)&&(!activeCombined||['Kingston','St. Andrew'].includes(f.parish))&&(!q||[f.name,f.parish,f.rha,f.address].join(' ').toLowerCase().includes(q))).sort((a,b)=>a.parish.localeCompare(b.parish)||a.name.localeCompare(b.name));
  const place=activeCombined?' in Kingston & St. Andrew':parish?' in '+parish:'';
- $('facilityCount').textContent=items.length+' published facility entries'+place+' (coverage incomplete)';
+ $('facilityCount').textContent=items.length+(items.length===1?' health facility':' health facilities')+place;
  $('facilityEmpty').hidden=items.length!==0;
  $('facilityGrid').innerHTML=items.slice(0,facLimit).map(f=>'<button class="facility-card" data-facility="'+esc(f.id)+'" type="button"><span class="facility-pin">⌖</span><span><strong>'+esc(f.name)+'</strong><small>'+esc(f.parish)+' · '+esc(f.rha)+'</small><span class="facility-type">'+(f.type?'Type '+esc(f.type)+' · ':'')+'Source-linked listing</span></span></button>').join('');
  $('facilityGrid').querySelectorAll('[data-facility]').forEach(b=>b.addEventListener('click',()=>openFacility(D.facilities.find(f=>f.id===b.dataset.facility))));
