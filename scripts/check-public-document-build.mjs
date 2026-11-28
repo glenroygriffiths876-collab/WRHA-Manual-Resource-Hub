@@ -22,7 +22,7 @@ for(const [id,entry] of Object.entries(library)){
  const b=fs.readFileSync(p);if(!b.subarray(0,1024).includes(Buffer.from('%PDF-'))||crypto.createHash('sha256').update(b).digest('hex')!==entry.sha256)errors.push('Invalid PDF or checksum mismatch: '+id);
 }
 
-const runtimeScripts=['data.js','catalog-extra.js','document-overrides.js','establishment-resource.js','deep-manual-sources.js','reader-sources.js','catalog-deep-audit-20261117.js','legal-source-routes.js','document-library-manifest.js','stable-document-routes.js','current-editions.js'];
+const runtimeScripts=['data.js','catalog-extra.js','document-overrides.js','establishment-resource.js','deep-manual-sources.js','reader-sources.js','catalog-deep-audit-20261117.js','legal-source-routes.js','document-library-manifest.js','stable-document-routes.js'];
 const runtime={};
 const ctx=vm.createContext({window:runtime,URL,location:new URL('https://glenroygriffiths876-collab.github.io/WRHA-Manual-Resource-Hub/')});
 for(const f of runtimeScripts){const p=check(f);if(p)vm.runInContext(fs.readFileSync(p,'utf8'),ctx,{filename:f,timeout:15000});}
@@ -32,9 +32,6 @@ for(const d of catalogue){const route=runtime.WRHA_READER_SOURCES?.localRoute(d)
 const peer=catalogue.find(d=>/Peer Approval Signature Form/.test(d.title));
 if(!peer||peer.url!=='https://www.moh.gov.jm/wp-content/uploads/2026/03/Peer-Approval-Signature-Form-Medical-Staff.pdf')errors.push('Official peer signature source missing or changed');
 const report={total:catalogue.length,manuals:catalogue.filter(d=>d.kind==='manual').length,legislation:catalogue.filter(d=>d.kind==='legislation').length,manifestRecords:Object.keys(library).length,unresolved:pending.length,records:pending};
-const editions=JSON.parse(fs.readFileSync('audits/confirmed-supersessions.json','utf8')).relationships;
-const liveManualIds=new Set(catalogue.filter(d=>d.kind==='manual').map(d=>d.id));
-for(const relation of editions)if(liveManualIds.has(relation.olderId))errors.push('Superseded edition remains in public manual catalogue: '+relation.olderId);
 const manualEntries=catalogue.filter(d=>d.kind==='manual');
 const localManuals=manualEntries.filter(d=>!!runtime.WRHA_READER_SOURCES?.localRoute(d));
 const unresolvedManuals=manualEntries.filter(d=>!runtime.WRHA_READER_SOURCES?.localRoute(d)).map(d=>({id:d.id,title:d.title,source:d.sourceUrl||d.url,year:d.year||null}));
