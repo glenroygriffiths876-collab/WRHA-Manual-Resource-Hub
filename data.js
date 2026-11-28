@@ -400,18 +400,6 @@ window.WRHA_DATA={
       "scope": "WRHA published directory"
     },
     {
-      "id": "f-2",
-      "name": "Baulk Health Centre",
-      "parish": "Hanover",
-      "rha": "WRHA",
-      "type": "I",
-      "phone": "",
-      "address": "Baulk P.A.",
-      "source": "https://www.wrha.gov.jm/health-facilities/hanover/",
-      "locationVerified": false,
-      "scope": "WRHA published directory"
-    },
-    {
       "id": "f-3",
       "name": "Cacoon/Nyerere Farm Health Centre",
       "parish": "Hanover",
