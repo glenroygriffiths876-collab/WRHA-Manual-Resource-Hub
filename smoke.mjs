@@ -89,6 +89,7 @@ assert(d.getElementById('rolesGrid').textContent.includes('Regional Dental Surge
 click('#rolesGrid [data-role-id]');
 assert(d.getElementById('roleDetailBody').textContent.includes('Dental Public Health'));
 assert(!d.getElementById('roleDetailBody').innerHTML.includes('srha.gov.jm'));
+assert(!/https?:\/\/(?:www\.)?(?:srha|nerha|serha)\.gov\.jm/i.test(d.getElementById('roleDetailBody').innerHTML));
 click('#closeRole');
 
 assert(!d.getElementById('rolesGrid').textContent.includes('General overview — title not verified'));
