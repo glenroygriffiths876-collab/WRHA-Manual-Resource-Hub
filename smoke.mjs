@@ -19,6 +19,7 @@ w.eval(fs.readFileSync('deep-manual-sources.js','utf8'));
 w.eval(fs.readFileSync('verified-role-public.js','utf8'));
 w.eval(fs.readFileSync('deep-rha-job-evidence.js','utf8'));
 w.eval(fs.readFileSync('srha-verified-positions.js','utf8'));
+w.eval(fs.readFileSync('srha-role-qualifications.js','utf8'));
 w.eval(fs.readFileSync('cross-region-role-consolidation.js','utf8'));
 const originalManualCount=w.WRHA_DATA.manuals.length;
 w.eval(fs.readFileSync('current-editions.js','utf8'));
