@@ -5,6 +5,9 @@ manifest=json.loads((root/'document-library-manifest.js').read_text().split('Obj
 policy=(root/'current-editions.js').read_text()
 match=re.search(r'const excluded=new Set\(\[([^\]]+)\]\)',policy)
 excluded=set(re.findall(r"'([^']+)'",match.group(1))) if match else set()
+report=pathlib.Path('audits/manual-edition-audit.json')
+if report.is_file():
+    excluded.update(x['id'] for x in json.loads(report.read_text()).get('excludedKnownHistorical',[]))
 entries=[]; unreadable=[]; missing=[]; seen=set(); coverage=[]; skipped=[]
 
 for id,meta in manifest.items():
