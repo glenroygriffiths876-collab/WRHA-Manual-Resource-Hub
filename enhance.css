@@ -93,3 +93,36 @@ html{scroll-padding-top:120px}body{background:linear-gradient(130deg,#f6faff,#f2
   .content button, .toolbar button, .filter-pills button { min-height: 42px; }
   .site-footer, .site-footer a, .site-footer p { font-size: 14px; }
 }
+
+/* Mobile legibility v2: explicit selectors override legacy 9–13px component rules. */
+@media screen and (max-width: 760px) {
+  html { -webkit-text-size-adjust: 100%; }
+  body, .content, .page { font-size: 18px !important; }
+  .page p, .page li, .page label, .page .content-note,
+  .page .about-main, .page .about-aside,
+  .page .manual-card p, .page .manual-card .manual-description,
+  .page .role-card p, .page .training-card p,
+  .page .facility-card p, .page .detail-line,
+  .page .section-title p, .page .page-heading p {
+    font-size: 17px !important; line-height: 1.65 !important;
+  }
+  .nav-button, .sidebar .nav-button, .sidebar a,
+  .page .manual-card button, .page .role-card button,
+  .page .facility-card button, .page .toolbar button,
+  .page .filter-pills button, .page input, .page select,
+  .page textarea, .page button {
+    font-size: 16px !important; line-height: 1.45 !important;
+  }
+  .page .manual-card h3, .page .role-card h3,
+  .page .facility-card h3, .page .training-card h3,
+  .page .section-title h2 { font-size: 20px !important; line-height: 1.4 !important; }
+  .page .stat strong { font-size: 29px !important; }
+  .page .stat small, .page .manual-card small,
+  .page .role-card small, .page .manual-meta,
+  .page .role-grade, .page .eyebrow,
+  .page .course-label, .page .badge {
+    font-size: 14px !important; line-height: 1.45 !important;
+  }
+  .page .manual-card, .page .role-card, .page .training-card,
+  .page .facility-card { overflow-wrap: anywhere; }
+}
