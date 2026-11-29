@@ -206,12 +206,7 @@ buildMap();filterFacilities();
 const roleRows=(D.roleGroups||[]).flatMap(g=>(g.roles||[]).map(r=>({...r,group:g.name,icon:g.icon})))
  .filter(r=>r.verificationTier==='B'||r.verificationTier==='C');
 const roleById=new Map(roleRows.map((r,i)=>['verified-role-'+(i+1),r]));
-const rhaCount=roleRows.filter(r=>r.verificationTier==='B').length;
-const mofpsCount=roleRows.filter(r=>r.verificationTier==='C').length;
 $('roleGroup').innerHTML='<option value="">All professional categories</option>'+[...new Set(roleRows.map(r=>r.group))].sort().map(n=>'<option value="'+esc(n)+'">'+esc(n)+'</option>').join('');
-$('roleSummaryStrip').innerHTML='<div><strong>'+rhaCount+'</strong><span>RHA titles found in official documents</span></div>'+
- '<div><strong>'+mofpsCount+'</strong><span>MOHW central-government title/grade records</span></div>'+
- '<div><strong>'+D.roleEvidenceCounts.regionEvidenceCount+'</strong><span>RHA documentary evidence records reviewed</span></div>';
 function verificationLabel(r){return r.verificationTier==='C'?'2026 Civil Service Order — Ministry post':'Official RHA title — document verified';}
 function verificationBadge(r){return '';}
 function makeSourceLink(r){
@@ -226,7 +221,6 @@ function openRole(r){
  const fields=[
  ['Exact published title',r.title],
  ['Classification',r.classification||'Not independently verified from the source'],
- ['Evidence category',verificationLabel(r)],
  [r.roleSummaryBasis==='published-duty'?'Documented responsibilities':'Role overview',r.roleSummary||r.documentedResponsibilities||'Role information is being reviewed.'],
  ['Qualifications',r.verifiedQualifications||'Position-specific qualifications are not yet documented in the available source.'],
  ['Reporting relationship',r.verifiedReportsTo||'Reporting arrangements depend on the approved organisational structure.']
@@ -243,8 +237,8 @@ function openRole(r){
  $('roleDialog').showModal();
 }
 function filterRoles(){
- const q=$('roleSearch').value.trim().toLowerCase(),grp=$('roleGroup').value,tier=$('roleVerification').value;
- const matches=roleRows.filter(r=>(!grp||r.group===grp)&&(!tier||r.verificationTier===tier)&&(!q||[r.title,r.classification,r.group,r.roleSummary,r.verificationLabel].join(' ').toLowerCase().includes(q)));
+ const q=$('roleSearch').value.trim().toLowerCase(),grp=$('roleGroup').value;
+ const matches=roleRows.filter(r=>(!grp||r.group===grp)&&(!q||[r.title,r.classification,r.group,r.roleSummary,r.verificationLabel].join(' ').toLowerCase().includes(q)));
  $('roleCount').textContent=matches.length+' healthcare positions'+(q?' matching your search':'');
  $('rolesGrid').innerHTML=matches.slice(0,roleLimit).map(r=>{
   const id='verified-role-'+(roleRows.indexOf(r)+1);
@@ -253,7 +247,7 @@ function filterRoles(){
  $('rolesGrid').querySelectorAll('[data-role-id]').forEach(button=>button.addEventListener('click',()=>openRole(roleById.get(button.dataset.roleId))));
  $('moreRoles').hidden=matches.length<=roleLimit;
 }
-['roleSearch','roleGroup','roleVerification'].forEach(id=>$(id).addEventListener(id==='roleSearch'?'input':'change',()=>{roleLimit=36;filterRoles()}));
+['roleSearch','roleGroup'].forEach(id=>$(id).addEventListener(id==='roleSearch'?'input':'change',()=>{roleLimit=36;filterRoles()}));
 $('moreRoles').addEventListener('click',()=>{roleLimit+=36;filterRoles()});
 $('closeRole').addEventListener('click',()=>$('roleDialog').close());
 $('roleDialog').addEventListener('click',e=>{if(e.target===$('roleDialog'))$('roleDialog').close()});
