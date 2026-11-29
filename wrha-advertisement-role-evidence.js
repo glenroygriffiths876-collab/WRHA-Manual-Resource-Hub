@@ -15,11 +15,12 @@ const evidence=[
 {title:'Health Records Clerk',grade:'HTAC/HRT 1',url:'https://www.wrha.gov.jm/wp-content/uploads/2026/10/Advertisment-Health-Records-Clerk-SPGH-1-1.pdf',duties:'Registers patients and collects demographic and health information; prepares clinic and admission records; retrieves, files and dispatches medical records; maintains patient indexes, registers and appointments; safeguards confidentiality and records security.',qualifications:'Five CXC/GCE O-Level subjects or equivalent, including Mathematics and English; at least one year of work experience.',reportsTo:'Health Records Administrator'},
 ]; 
 const norm=s=>String(s||'').toLowerCase().replace(/[^a-z0-9]+/g,'');
-let matched=0,missing=[];
+let matched=0,missing=[],added=[];
 for(const e of evidence){
- const rows=D.roleGroups.flatMap(g=>g.roles).filter(r=>norm(r.title)===norm(e.title)&&(norm(r.classification)===norm(e.grade)||(!r.classification&&D.roleGroups.flatMap(g=>g.roles).filter(x=>norm(x.title)===norm(e.title)).length===1)));
- if(!rows.length){missing.push(e.title+' ('+e.grade+')');continue}
+ const rows=D.roleGroups.flatMap(g=>g.roles).filter(r=>r.verificationTier==='B'&&norm(r.title)===norm(e.title)&&norm(r.classification)===norm(e.grade));
+ if(!rows.length){const name=/health records/i.test(e.title)?'Health Information & ICT':/administrative|human resource|public relations/i.test(e.title)?'Administration & Corporate Services':'Facilities & Support Services';let g=D.roleGroups.find(x=>x.name===name);if(!g){g={name,icon:'🏥',roles:[]};D.roleGroups.push(g)}const role={title:e.title,classification:e.grade,authority:'WRHA',verificationTier:'B',verificationLabel:'Official WRHA recruitment advertisement',group:name,publisher:'Western Regional Health Authority',source:[],warning:'Historical recruitment evidence does not establish current vacancy status.'};g.roles.push(role);rows.push(role);added.push(e.title+' ('+e.grade+')');}
  for(const r of rows){if(!r.classification)r.classification=e.grade;r.documentedResponsibilities=e.duties;if(e.qualifications)r.verifiedQualifications=e.qualifications;if(e.reportsTo)r.verifiedReportsTo=e.reportsTo;r.source=r.source||[];if(!r.source.some(s=>s.url===e.url))r.source.push({authority:'WRHA',url:e.url,kind:'full-job-advertisement',grade:e.grade,sourceTitle:e.title,sourceDate:'2026'});matched++}
 }
-D.wrhaAdvertisementEnrichment={matched,missing,reviewed:evidence.length};
+D.wrhaAdvertisementEnrichment={matched,missing,added,reviewed:evidence.length};
+const all=D.roleGroups.flatMap(g=>g.roles);D.roleEvidenceCounts={rha:all.filter(r=>r.verificationTier==='B').length,civilService:all.filter(r=>r.verificationTier==='C').length,total:all.length,unverified:all.filter(r=>!['B','C'].includes(r.verificationTier)).length};
 })();
