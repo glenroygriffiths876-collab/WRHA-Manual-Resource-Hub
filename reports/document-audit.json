@@ -1,17 +1,21 @@
 {
-  "auditDateUTC": "2026-11-28T23:10:39.762972+00:00",
+  "auditDateUTC": "2026-12-02T05:55:13.285706+00:00",
   "scope": "All publicly indexed manuals and legislation; remote responses from GitHub Actions",
   "records": 104,
   "summary": {
     "html_page": 5,
+    "http_error": 1,
+    "network_error": 1,
     "tls_certificate_error": 30,
     "unknown_response": 1,
     "unsupported_host": 1,
-    "verified_pdf": 67
+    "verified_pdf": 65
   },
   "declaredPdfWithoutVerifiedPdf": [
     "mofps-civil-establishment-2026",
+    "deep-2026-pharmwatch-form",
     "deep-nutrition-colorectal-care",
+    "deep-diabetes-control-checklist",
     "law-1",
     "law-3",
     "law-4",
@@ -1108,7 +1112,7 @@
         "contentType": "text/html; charset=utf-8",
         "pdfSignature": false,
         "cors": "",
-        "xFrameOptions": "",
+        "xFrameOptions": "SAMEORIGIN",
         "frameAncestorsRestricted": false,
         "byteCountHeader": ""
       },
@@ -1438,16 +1442,16 @@
       "declaredFormat": "pdf",
       "sourceUrl": "https://www.moh.gov.jm/mp-resources/",
       "result": {
-        "state": "verified_pdf",
-        "http": 200,
+        "state": "http_error",
+        "http": 404,
         "url": "https://www.moh.gov.jm/wp-content/uploads/2026/02/PharmWatch-Drug-Monitoring-Form-Current-FRM-PMS-SRD-STRD-026-R1-1.pdf",
         "finalUrl": "https://www.moh.gov.jm/wp-content/uploads/2026/02/PharmWatch-Drug-Monitoring-Form-Current-FRM-PMS-SRD-STRD-026-R1-1.pdf",
-        "contentType": "application/pdf",
-        "pdfSignature": true,
+        "contentType": "text/html",
+        "pdfSignature": false,
         "cors": "",
         "xFrameOptions": "",
         "frameAncestorsRestricted": false,
-        "byteCountHeader": "383288"
+        "byteCountHeader": ""
       },
       "discoveredCandidates": []
     },
@@ -1538,16 +1542,9 @@
       "declaredFormat": "pdf",
       "sourceUrl": "https://ncdip.moh.gov.jm/resources/",
       "result": {
-        "state": "verified_pdf",
-        "http": 200,
+        "state": "network_error",
         "url": "https://ncdip.moh.gov.jm/download/1324/",
-        "finalUrl": "https://ncdip.moh.gov.jm/download/1324/",
-        "contentType": "application/pdf",
-        "pdfSignature": true,
-        "cors": "",
-        "xFrameOptions": "",
-        "frameAncestorsRestricted": false,
-        "byteCountHeader": ""
+        "error": "HTTPSConnectionPool(host='ncdip.moh.gov.jm', port=443): Read timed out. (read timeout=20)"
       },
       "discoveredCandidates": []
     },

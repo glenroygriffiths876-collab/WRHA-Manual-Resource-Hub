@@ -1,12 +1,14 @@
 {
-  "auditDateUTC": "2026-11-28T23:10:39.762972+00:00",
+  "auditDateUTC": "2026-12-02T05:55:13.285706+00:00",
   "records": 104,
   "states": {
     "html_page": 5,
+    "http_error": 1,
+    "network_error": 1,
     "tls_certificate_error": 30,
     "unknown_response": 1,
     "unsupported_host": 1,
-    "verified_pdf": 67
+    "verified_pdf": 65
   },
   "incorrectPdfEntries": [
     {
@@ -17,11 +19,25 @@
       "http": null
     },
     {
+      "id": "deep-2026-pharmwatch-form",
+      "title": "PharmWatch Drug Monitoring and Adverse Reaction Reporting Form",
+      "status": "http_error",
+      "url": "https://www.moh.gov.jm/wp-content/uploads/2026/02/PharmWatch-Drug-Monitoring-Form-Current-FRM-PMS-SRD-STRD-026-R1-1.pdf",
+      "http": 404
+    },
+    {
       "id": "deep-nutrition-colorectal-care",
       "title": "Nutrition and Colorectal Cancer Care",
       "status": "unknown_response",
       "url": "https://ncdip.moh.gov.jm/download/3520/",
       "http": 200
+    },
+    {
+      "id": "deep-diabetes-control-checklist",
+      "title": "Diabetes Control Checklist",
+      "status": "network_error",
+      "url": "https://ncdip.moh.gov.jm/download/1324/",
+      "http": null
     },
     {
       "id": "law-1",
