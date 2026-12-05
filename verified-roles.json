@@ -1456,5 +1456,41 @@
     "summary": null,
     "verifiedQualifications": null,
     "verifiedReportsTo": null
+  },
+  {
+    "gradeUnconfirmed": null,
+    "category": "Dental & Oral Health Services",
+    "icon": "🦷",
+    "authority": "SRHA",
+    "sourceKind": "advertised",
+    "sourceDate": null,
+    "documentPage": 1,
+    "verificationTier": "B",
+    "verificationMethod": "EXACT_TITLE_MATCH_IN_OFFICIAL_SOURCE",
+    "title": "Dental Nurse 2",
+    "classification": "HTAC/DN 2",
+    "sourceUrl": "https://www.srha.gov.jm/pdf/jobs/Job%20Advertisement-%20Dental%20Nurse%202%20CHD.pdf",
+    "evidenceExcerpt": "DENTAL NURSE 2 – (HTAC/DN 2)",
+    "summary": "Coordinates district oral health interventions, delivers prescribed dental care and promotes oral health in schools, clinics and communities.",
+    "verifiedQualifications": "Master of Science in Dental Therapy; current Dental Council registration (SRHA advertisement).",
+    "verifiedReportsTo": "Dental Surgeon"
+  },
+  {
+    "gradeUnconfirmed": null,
+    "category": "Dental & Oral Health Services",
+    "icon": "🦷",
+    "authority": "SRHA",
+    "sourceKind": "establishment",
+    "sourceDate": null,
+    "documentPage": 11,
+    "verificationTier": "B",
+    "verificationMethod": "EXACT_TITLE_MATCH_IN_OFFICIAL_SOURCE",
+    "title": "Regional Dental Auxiliary Coordinator",
+    "classification": "HTAC/DN 5",
+    "sourceUrl": "https://www.srha.gov.jm/pdf/HR/Positions-Qualifications.pdf#page=11",
+    "evidenceExcerpt": "Regional Dental Auxiliary Coordinator HTAC/DN5",
+    "summary": null,
+    "verifiedQualifications": "Graduate dental nurse; certificate or degree in dental nursing; degree in health services management or health administration; at least eight years of relevant experience; programme and project budgeting experience.",
+    "verifiedReportsTo": null
   }
 ]
