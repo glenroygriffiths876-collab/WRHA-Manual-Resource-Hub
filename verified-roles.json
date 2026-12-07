@@ -1492,5 +1492,26 @@
     "summary": null,
     "verifiedQualifications": "Graduate dental nurse; certificate or degree in dental nursing; degree in health services management or health administration; at least eight years of relevant experience; programme and project budgeting experience.",
     "verifiedReportsTo": null
+  },
+  {
+    "title": "Dental Nurse 1",
+    "classification": "HTAC/DN 1",
+    "gradeUnconfirmed": null,
+    "category": "Dental & Oral Health Services",
+    "icon": "🦷",
+    "authority": "SRHA",
+    "sourceUrl": "https://srha.gov.jm/pdf/jobs/Job%20Advertisement-%20Dental%20Nurse%201-%202025.pdf",
+    "sourceKind": "advertised",
+    "sourceDate": null,
+    "documentPage": 1,
+    "evidenceExcerpt": "Dental Nurse 1 - (HTAC/DN 1) - VACANT",
+    "verificationTier": "B",
+    "verificationMethod": "EXACT_TITLE_MATCH_IN_OFFICIAL_SOURCE",
+    "summary": "Organises oral health promotion in schools, clinics and communities; performs prescribed dental care and coordinates district interventions.",
+    "verifiedQualifications": "Certificate or degree in dental nursing; current Dental Council registration.",
+    "verifiedReportsTo": "Dental Surgeon",
+    "additionalSources": [
+      "https://www.nerha.gov.jm/pdf/Re-Advert_-Dental_Nurses_-2025_JUN_11.pdf"
+    ]
   }
 ]
