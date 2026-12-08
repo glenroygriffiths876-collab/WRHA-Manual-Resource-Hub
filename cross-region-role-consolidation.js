@@ -12,14 +12,15 @@ const index=new Map(),countByAuthority={},merged=[];
 for(const r of all){
  if(!['B','C'].includes(r.verificationTier))continue;
  const grade=String(r.classification||'not-specified').toLowerCase().replace(/\s+/g,'').replace(/\//g,'');
- const identity=(r.verificationTier==='C'?'CENTRAL|':'RHA|')+norm(r.title)+'|'+grade;
+ const scope=r.verificationTier==='C'?'central-government':(r.evidenceScope||'secondary');
+ const identity=scope+'|'+norm(r.title)+'|'+grade;
  const src=(r.source||[]).filter(x=>x.url&&/^https:\/\//.test(x.url));
  if(!src.length)continue;
  const region=r.verificationTier==='C'?'MOHW':r.authority;
  countByAuthority[region]=(countByAuthority[region]||0)+1;
  const current=index.get(identity);
  if(!current){
-  const result={...r,source:[],authorities:[],evidenceCount:0};
+  const result={...r,evidenceScope:scope,source:[],authorities:[],evidenceCount:0};
   if(r.verificationTier==='C')result.authorities=['MOHW'];
   result.authority=r.verificationTier==='C'?'MOHW':r.authority;
   index.set(identity,result);merged.push(result);
@@ -32,7 +33,7 @@ for(const r of all){
  if(r.documentedResponsibilities&&!item.documentedResponsibilities)item.documentedResponsibilities=r.documentedResponsibilities;
  if(r.verifiedQualifications&&!item.verifiedQualifications)item.verifiedQualifications=r.verifiedQualifications;
  if(r.verifiedReportsTo&&!item.verifiedReportsTo)item.verifiedReportsTo=r.verifiedReportsTo;
- if(r.verificationTier==='B'){
+ if(scope==='rha'){
   item.verificationLabel='Officially documented RHA title / classification';
   item.warning='Documented through one or more official RHA sources. The role may exist in other RHAs, but those institutions are listed as verified only where evidence was found. Historical advertisements do not establish a current vacancy.';
  }
@@ -40,7 +41,7 @@ for(const r of all){
 for(const r of merged){
  r.authorities.sort((a,b)=>regions.indexOf(a)-regions.indexOf(b));
  r.evidenceCount=r.source.length;
- if(r.verificationTier==='B')r.authority=r.authorities.join(', ');
+ if(r.evidenceScope==='rha')r.authority=r.authorities.join(', ');
 }
 const groups=new Map();
 const icons={'Health Promotion':'📣','Nutrition & Dietetics':'🥬','Clinical & Programme Services':'⚕','Environmental & Public Health':'🌿','Nursing & Maternal Care':'🩺','MOHW Central Government Establishment':'🏛'};
@@ -52,10 +53,11 @@ for(const row of merged){
 D.roleGroups=[...groups.values()].sort((a,b)=>a.name.localeCompare(b.name));
 for(const g of D.roleGroups)g.roles.sort((a,b)=>a.title.localeCompare(b.title)||(a.classification||'').localeCompare(b.classification||''));
 D.roleEvidenceCounts={
-rha:merged.filter(r=>r.verificationTier==='B').length,
+rha:merged.filter(r=>r.evidenceScope==='rha').length,
 civilService:merged.filter(r=>r.verificationTier==='C').length,
-total:merged.length,unverified:0,
+total:merged.length,unverified:merged.filter(r=>r.evidenceScope==='secondary').length,
+regulatory:merged.filter(r=>r.evidenceScope==='regulatory').length,
 sourceRecordCount:all.length,regionEvidenceCount:Object.values(countByAuthority).reduce((n,v)=>n+v,0)
 };
-D.roleDirectoryNotice='Distinct title/grade positions are consolidated across RHAs only when exact official evidence agrees. Regions listed are evidence sources, not a claim that all four RHAs have an identical approved establishment.';
+D.roleDirectoryNotice='Distinct title/grade positions are consolidated across RHAs only when exact official evidence agrees. Regions listed are evidence sources, not a claim that all four RHAs have an identical approved establishment. Secondary recruitment and regulatory records remain separate from official RHA evidence.';
 })();
