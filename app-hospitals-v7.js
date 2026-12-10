@@ -210,7 +210,7 @@ const roleById=new Map(roleRows.map((r,i)=>['verified-role-'+(i+1),r]));
 const rhaCount=roleRows.filter(r=>r.verificationTier==='B').length;
 const mofpsCount=roleRows.filter(r=>r.verificationTier==='C').length;
 $('roleGroup').innerHTML='<option value="">All professional categories</option>'+[...new Set(roleRows.map(r=>r.group))].sort().map(n=>'<option value="'+esc(n)+'">'+esc(n)+'</option>').join('');
-if($('roleSummaryStrip')){$('roleSummaryStrip').hidden=true;}
+
 function verificationLabel(r){return r.evidenceScope==='ministry-advertisement'?'Ministry recruitment advertisement':r.evidenceScope==='regulatory'?'Regulated profession — RHA establishment not confirmed':r.verificationTier==='C'?'2026 Civil Service Order — Ministry post':'Official RHA title — document verified';}
 function verificationBadge(r){return '';}
 function makeSourceLink(r){
