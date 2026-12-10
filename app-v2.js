@@ -207,7 +207,7 @@ const roleRows=(D.roleGroups||[]).flatMap(g=>(g.roles||[]).map(r=>({...r,group:g
  .filter(r=>r.verificationTier==='B'||r.verificationTier==='C');
 const roleById=new Map(roleRows.map((r,i)=>['verified-role-'+(i+1),r]));
 $('roleGroup').innerHTML='<option value="">All professional categories</option>'+[...new Set(roleRows.map(r=>r.group))].sort().map(n=>'<option value="'+esc(n)+'">'+esc(n)+'</option>').join('');
-function verificationLabel(r){return r.verificationTier==='C'?'2026 Civil Service Order — Ministry post':'Official RHA title — document verified';}
+function verificationLabel(r){return r.evidenceScope==='ministry-advertisement'?'Ministry recruitment advertisement':r.evidenceScope==='regulatory'?'Regulated profession — RHA establishment not confirmed':r.verificationTier==='C'?'2026 Civil Service Order — Ministry post':'Official RHA title — document verified';}
 function verificationBadge(r){return '';}
 function makeSourceLink(r){
  return (r.source||[]).filter(e=>!(/(?:^|\.)srha\.gov\.jm|(?:^|\.)nerha\.gov\.jm|(?:^|\.)serha\.gov\.jm/i.test((()=>{try{return new URL(e.url).hostname}catch(_){return ''}})())||/^(SRHA|NERHA|SERHA)$/i.test(e.authority||''))).map(e=>{
@@ -226,7 +226,7 @@ function openRole(r){
  ['Reporting relationship',r.verifiedReportsTo||'Reporting arrangements depend on the approved organisational structure.']
  ];
  let out=(r.roleSummaryBasis==='title-based-general-overview'?'<p class="role-overview-note">General description of the role’s usual scope, not an official WRHA job description.</p>':'')+'<div class="role-info-rows">'+fields.map(([label,value])=>'<div class="role-info-row"><span>'+esc(label)+'</span><p>'+esc(value)+'</p></div>').join('')+'</div>';
- if(r.verificationTier==='C'){
+ if(r.evidenceScope==='central-government'){
   out+='<section class="role-proof-section"><h3>MOFPS Establishment evidence</h3><p>The linked 2026 PDF contains this exact Ministry position. '+(r.postIds?.length?'Published post number'+(r.postIds.length>1?'s':'')+': '+esc(r.postIds.join(', '))+'. ':'')+(r.sourcePage?'PDF page '+esc(r.sourcePage)+'. ':'')+'These are <strong>central-government</strong> establishment records; they do not establish an RHA post.</p></section>';
  }else{
   out+='<section class="role-proof-section"><h3>Role information</h3><p>Responsibilities and qualifications may vary by position and employer.</p></section>';

@@ -12,7 +12,10 @@ const index=new Map(),countByAuthority={},merged=[];
 for(const r of all){
  if(!['B','C'].includes(r.verificationTier))continue;
  const grade=String(r.classification||'not-specified').toLowerCase().replace(/\s+/g,'').replace(/\//g,'');
- const scope=r.verificationTier==='C'?'central-government':(r.evidenceScope||'secondary');
+ const sources=r.source||[];
+ const official=sources.some(x=>x.kind!=='secondary-recruitment-listing'&&x.url&&/^https:\/\//.test(x.url));
+ const scope=r.verificationTier==='C'?(r.postIds?.length&&r.sourcePage?'central-government':'ministry-advertisement'):(r.authority==='Dental Council of Jamaica'?'regulatory':(regions.includes(r.authority)&&official?'rha':'secondary'));
+ if(scope==='secondary')continue;
  const identity=scope+'|'+norm(r.title)+'|'+grade;
  const src=(r.source||[]).filter(x=>x.url&&/^https:\/\//.test(x.url));
  if(!src.length)continue;
@@ -54,7 +57,8 @@ D.roleGroups=[...groups.values()].sort((a,b)=>a.name.localeCompare(b.name));
 for(const g of D.roleGroups)g.roles.sort((a,b)=>a.title.localeCompare(b.title)||(a.classification||'').localeCompare(b.classification||''));
 D.roleEvidenceCounts={
 rha:merged.filter(r=>r.evidenceScope==='rha').length,
-civilService:merged.filter(r=>r.verificationTier==='C').length,
+civilService:merged.filter(r=>r.evidenceScope==='central-government').length,
+ministryAdvertisements:merged.filter(r=>r.evidenceScope==='ministry-advertisement').length,
 total:merged.length,unverified:merged.filter(r=>r.evidenceScope==='secondary').length,
 regulatory:merged.filter(r=>r.evidenceScope==='regulatory').length,
 sourceRecordCount:all.length,regionEvidenceCount:Object.values(countByAuthority).reduce((n,v)=>n+v,0)

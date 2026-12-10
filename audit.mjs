@@ -2,9 +2,9 @@
 import fs from 'node:fs';import vm from 'node:vm';import path from 'node:path';
 const read=n=>fs.readFileSync(path.resolve(n),'utf8');const errors=[];
 const requireCheck=(ok,message)=>{if(!ok)errors.push(message)};
-const html=read('index.html'),app=read('app-v2.js'),css=read('enhance.css');
+const html=read('index.html'),app=read('app-hospitals-v7.js'),css=read('enhance.css');
 for(const script of ['pwa-install.js','sw.js','deep-manual-sources.js','deep-rha-job-evidence.js','srha-verified-positions.js','cross-region-role-consolidation.js','hub-utilities.js','viewer.js','app-v2.js','verified-role-public.js','establishment-resource.js','document-overrides.js','catalog-extra.js','data.js'])try{new vm.Script(read(script),{filename:script})}catch(err){errors.push(script+' syntax '+err.message)}
-const window={};vm.runInNewContext(read('data.js')+'\n'+read('catalog-extra.js')+'\n'+read('document-overrides.js')+'\n'+read('establishment-resource.js')+'\n'+read('deep-manual-sources.js')+'\n'+read('verified-role-public.js')+'\n'+read('deep-rha-job-evidence.js')+'\n'+read('srha-verified-positions.js')+'\n'+read('cross-region-role-consolidation.js'),{window}, {timeout:15000});
+const window={};vm.runInNewContext(read('data-hospitals-v5.js')+'\n'+read('catalog-extra.js')+'\n'+read('document-overrides.js')+'\n'+read('establishment-resource.js')+'\n'+read('deep-manual-sources.js')+'\n'+read('verified-role-public.js')+'\n'+read('deep-rha-job-evidence.js')+'\n'+read('srha-verified-positions.js')+'\n'+read('cross-region-role-consolidation.js')+'\n'+read('wrha-advertisement-role-evidence.js')+'\n'+read('role-function-overviews.js'),{window}, {timeout:15000});
 const D=window.WRHA_DATA;
 requireCheck(D.roleEvidenceCounts?.rha>=75,'RHA verified roles missing');
 requireCheck(D.roleEvidenceCounts?.civilService>=40,'MOFPS verified central Ministry posts missing');
@@ -29,7 +29,7 @@ requireCheck(D.manuals.find(d=>d.id==='local-6')?.url.includes('/2026/09/MOH-NSP
 requireCheck(D.manuals.some(m=>m.id==='mofps-civil-establishment-2026'&&m.url.endsWith('/Civil-Service-Establishment-General-Order-2026.pdf')),'Missing official 2026 Establishment Order next to Staff Orders');
 requireCheck(D.manuals.find(x=>x.id==='expanded-18')?.url.endsWith('/Nutrition-at-a-Glance-2024.pdf'),'Nutrition entry still points to MOHW webpage');
 requireCheck(Object.keys(D.rhaMap).length===14,'Not all parishes represented');
-const roleTitles=new Set();roleRows.forEach(r=>{const key=[r.authority,r.title,r.classification].join('|').toLowerCase();requireCheck(!roleTitles.has(key),'Duplicate authority-title-code '+key);roleTitles.add(key);requireCheck(!!r.title&&!!r.authority&&!!r.source?.[0]?.url,'Role evidence missing '+r.title);requireCheck(r.verificationTier!=='C'||(!!r.classification&&!!r.sourcePage&&!!r.postIds?.length),'MOFPS central record missing precise post or page '+r.title)});
+const roleTitles=new Set();roleRows.forEach(r=>{const key=[r.authority,r.title,r.classification].join('|').toLowerCase();requireCheck(!roleTitles.has(key),'Duplicate authority-title-code '+key);roleTitles.add(key);requireCheck(!!r.title&&!!r.authority&&!!r.source?.[0]?.url,'Role evidence missing '+r.title);requireCheck(r.verificationTier!=='C'||(r.evidenceScope==='ministry-advertisement'?!!r.classification&&r.source.some(s=>s.kind==='advertised'&&/^https:\/\/(?:www\.)?moh\.gov\.jm\/careers\//.test(s.url)):(!!r.classification&&!!r.sourcePage&&!!r.postIds?.length)),'MOFPS central record missing precise post or page '+r.title)});
 const lawIds=new Set();D.legislation.forEach(l=>{requireCheck(!!(l.title&&l.category&&l.url),'Incomplete law entry');requireCheck(!lawIds.has(l.id),'Duplicate law '+l.id);lawIds.add(l.id)});
 const manualIds=new Set();D.manuals.forEach(m=>{requireCheck(!!(m.title&&m.category&&m.url),'Incomplete manual');requireCheck(!manualIds.has(m.id),'Duplicate manual '+m.id);manualIds.add(m.id);requireCheck(/^https:\/\//.test(m.url),'Invalid URL '+m.title)});
 requireCheck(!/JASON\s*(?:PrEP|Bot)/i.test(html),'JASON UI must not be present');
