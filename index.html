@@ -364,7 +364,7 @@ html.wrha-a-contrast body :is([disabled],[aria-disabled="true"]){color:#bbb!impo
 #wrhaNature h2,#wrhaNature p{margin:0}#wrhaNature .nature-header{display:flex;align-items:center;gap:12px;margin-bottom:12px}#wrhaNature .nature-header img{width:92px;max-width:24%;background:white;border-radius:8px}#wrhaNature .nature-header div{flex:1;min-width:0}
 #wrhaNature button,#wrhaNature select{min-height:44px;border:1px solid #0750a6;border-radius:12px;padding:10px 12px;background:#fff;color:#082b63;font:inherit;font-weight:700;cursor:pointer}
 #wrhaNature button:focus-visible,#wrhaNature select:focus-visible,#wrhaNature a:focus-visible{outline:3px solid #0750a6;outline-offset:3px}
-#wrhaNature .nature-intro{margin-bottom:14px;line-height:1.5}#wrhaNature .nature-stage{position:relative;display:grid;place-items:center;overflow:hidden;border-radius:16px;background:linear-gradient(145deg,#082b63,#176a77);color:white;min-height:220px;aspect-ratio:16/10}
+#wrhaNature .nature-intro{margin-bottom:14px;line-height:1.5}#wrhaNature .nature-stage{position:relative;display:grid;place-items:center;overflow:hidden;border-radius:16px;background:linear-gradient(145deg,#082b63,#176a77);color:white;min-height:0;aspect-ratio:16/9}
 #wrhaNature video{width:100%;height:100%;max-height:54dvh;object-fit:contain;background:#071b2a;display:block}
 #wrhaNature video[hidden],#wrhaNature .nature-placeholder[hidden]{display:none}
 #wrhaNature .nature-placeholder{text-align:center;padding:20px;max-width:34ch}#wrhaNature .nature-placeholder i{font-size:2rem;margin-bottom:12px;display:block}
@@ -375,25 +375,25 @@ html.wrha-a-contrast body :is([disabled],[aria-disabled="true"]){color:#bbb!impo
 </style>
 <dialog id="wrhaNature" aria-labelledby="wrhaNatureTitle">
   <div class="nature-header"><img src="./assets/wrha-logo-original.svg" alt="WRHA"><div><h2 id="wrhaNatureTitle">Nature Escape</h2><p>Pause. Unwind. Reconnect.</p></div><button type="button" id="wrhaNatureClose" aria-label="Close Nature Escape">×</button></div>
-  <p class="nature-intro">Take a moment for yourself with the sights and sounds of flowing water.</p>
+  <p class="nature-intro">Escape for a moment with Full HD and 4K nature recordings. Press Play when you are ready.</p>
   <div class="nature-stage">
     <div class="nature-placeholder" id="wrhaNaturePlaceholder"><i class="fa-solid fa-water" aria-hidden="true"></i><strong>A little peace in your day</strong><p>Choose a scene and press Play when you are ready.</p></div>
-    <video id="wrhaNatureVideo" aria-label="Nature relaxation video" controls playsinline loop preload="none" muted hidden></video>
+    <video id="wrhaNatureVideo" aria-label="Nature relaxation video" controls playsinline loop preload="none" hidden></video>
   </div>
-  <div class="nature-options"><label>Choose a scene<select id="wrhaNatureScene"><option value="0">Flowing stream</option><option value="1">Mountain water</option><option value="2">Running river</option><option value="3">Waterfall</option><option value="4">Ocean waves</option></select></label><label>Take a break for<select id="wrhaNatureDuration"><option value="60">1 minute</option><option value="180">3 minutes</option><option value="300">5 minutes</option><option value="0">No timer</option></select></label></div>
-  <div class="nature-actions"><button type="button" id="wrhaNaturePrev" aria-label="Previous scene"><i class="fa-solid fa-backward-step" aria-hidden="true"></i> Previous</button><button type="button" id="wrhaNaturePlay"><i class="fa-solid fa-play" aria-hidden="true"></i> Play</button><button type="button" id="wrhaNatureNext" aria-label="Next scene">Next <i class="fa-solid fa-forward-step" aria-hidden="true"></i></button><button type="button" id="wrhaNatureSound" aria-pressed="false">Sound off</button></div>
+  <div class="nature-options"><label>Choose a scene<select id="wrhaNatureScene"><option value="0">Coastal waterfall at sunset · Full HD</option><option value="1">Woodland waterfall · Full HD</option><option value="2">Canyon sunrise and birdsong · Full HD</option><option value="3">Lush waterfall in Nigeria · 4K</option><option value="4">Ocean shoreline in Spain · 4K</option></select></label><label>Take a break for<select id="wrhaNatureDuration"><option value="60">1 minute</option><option value="180">3 minutes</option><option value="300">5 minutes</option><option value="0">No timer</option></select></label></div>
+  <div class="nature-actions"><button type="button" id="wrhaNaturePrev" aria-label="Previous scene"><i class="fa-solid fa-backward-step" aria-hidden="true"></i> Previous</button><button type="button" id="wrhaNaturePlay"><i class="fa-solid fa-play" aria-hidden="true"></i> Play</button><button type="button" id="wrhaNatureNext" aria-label="Next scene">Next <i class="fa-solid fa-forward-step" aria-hidden="true"></i></button><button type="button" id="wrhaNatureSound" aria-pressed="true">Sound on</button></div>
   <p id="wrhaNatureStatus" role="status">Ready when you are.</p><p id="wrhaNatureClock" aria-label="Time remaining">1:00</p>
-  <div class="nature-foot">Internet connection required. Use the video player's full-screen control where available. <br>Footage: <a id="wrhaNatureCredit" target="_blank" rel="noopener noreferrer"></a> · <a id="wrhaNatureLicence" target="_blank" rel="noopener noreferrer"></a>. <br><a href="https://www.facebook.com/share/1E4XnkEsPC/" target="_blank" rel="noopener noreferrer">Inspiration: Calming Scenes (Facebook)</a></div>
+  <div class="nature-foot">Streams directly from Wikimedia Commons; HD and 4K may use more mobile data. Audio starts only when you press Play. Use the full-screen control where available. <br>Footage: <a id="wrhaNatureCredit" target="_blank" rel="noopener noreferrer"></a> · <a id="wrhaNatureLicence" target="_blank" rel="noopener noreferrer"></a>. <br><a href="https://www.facebook.com/share/1E4XnkEsPC/" target="_blank" rel="noopener noreferrer">Inspiration: Calming Scenes (Facebook)</a></div>
 </dialog>
 <script>
 (()=>{
  const $=id=>document.getElementById(id), d=$('wrhaNature'),menu=$('wrhaWellbeing'),v=$('wrhaNatureVideo'),scene=$('wrhaNatureScene'),duration=$('wrhaNatureDuration'),play=$('wrhaNaturePlay'),status=$('wrhaNatureStatus'),clock=$('wrhaNatureClock'),placeholder=$('wrhaNaturePlaceholder'),sound=$('wrhaNatureSound');
  const media=[
-  ['c/c9/Water_flowing_strem.webm','BhotaRohit','CC0 1.0','publicdomain/zero/1.0/'],
-  ['1/13/Water_flow_sound.webm','Moniruj','CC BY-SA 4.0','licenses/by-sa/4.0/'],
-  ['e/e0/StreamOfFlowingWater.webm','Patjos.scot','CC0 1.0','publicdomain/zero/1.0/'],
-  ['8/8e/Water_falls.webm','Gvignesh493','CC BY-SA 4.0','licenses/by-sa/4.0/'],
-  ['9/9b/Ocean_waves_at_L%C3%A6kjavik_beach%2C_Iceland.webm','Alexander Grebenkov','CC BY 3.0','licenses/by/3.0/']
+  ["4/4c/%E2%99%A5%E2%99%A5_Relaxing_3_Hour_Video_of_a_Waterfall_on_an_Ocean_Beach_at_Sunset.webm","MoneySavingVideos","CC BY 3.0","licenses/by/3.0/"],
+  ["0/03/%E2%99%A5%E2%99%A5_Very_Relaxing_3_Hour_Video_of_SMALL_Waterfall.webm","MoneySavingVideos","CC BY 3.0","licenses/by/3.0/"],
+  ["5/57/%E2%99%A5%E2%99%A5_Relaxing_Sunrise%2C_Waterfall%2C_and_Birds_at_Grand_Canyon_of_the_Yellowstone_%282_hours%29.webm","MoneySavingVideos","CC BY 3.0","licenses/by/3.0/"],
+  ["1/17/Serene_Beauty_of_Ayikunugba_Waterfall.webm","Timiadekola","CC BY-SA 4.0","licenses/by-sa/4.0/"],
+  ["b/bb/Playa_America%2C_Nigr%C3%A1n_121804.webm","Quahadi","CC BY-SA 3.0","licenses/by-sa/3.0/"]
  ];
  let loaded=-1,remaining=60,timer=null,last=0,completed=false,requestId=0;
  function display(){const t=Math.max(0,Math.ceil(remaining));clock.textContent=Number(duration.value)?Math.floor(t/60)+':'+String(t%60).padStart(2,'0'):'No timer';}
@@ -406,7 +406,7 @@ html.wrha-a-contrast body :is([disabled],[aria-disabled="true"]){color:#bbb!impo
  function loadScene(){const i=Number(scene.value);if(loaded===i)return;const path=media[i][0];v.src='https://upload.wikimedia.org/wikipedia/commons/'+path;loaded=i;v.hidden=false;placeholder.hidden=true;credit();}
  function begin(){if(!d.open)return;if(completed)resetClock();const id=++requestId;loadScene();document.querySelectorAll('audio,video').forEach(x=>{if(x!==v&&!x.paused)x.pause()});if(window.speechSynthesis)window.speechSynthesis.cancel();status.textContent='Loading your scene…';v.play().catch(()=>{if(d.open&&id===requestId){status.textContent='Unable to play. Try another scene or open the source link below.';showPlay();}});}
  function selectScene(i){release();scene.value=String((i+media.length)%media.length);credit();resetClock();status.textContent='Ready when you are.';}
- $('wrhaChooseNature').onclick=()=>{menu.close();release();resetClock();credit();v.muted=true;sound.textContent='Sound off';sound.setAttribute('aria-pressed','false');status.textContent='Ready when you are.';d.showModal();$('wrhaNaturePlay').focus();};
+ $('wrhaChooseNature').onclick=()=>{menu.close();release();resetClock();credit();v.volume=0.35;v.muted=false;sound.textContent='Sound on';sound.setAttribute('aria-pressed','true');status.textContent='Ready when you are.';d.showModal();$('wrhaNaturePlay').focus();};
  $('wrhaNatureClose').onclick=()=>d.close();
  d.addEventListener('close',()=>{release();$('wrhaBreakOpen').focus()});
  play.onclick=()=>v.paused?begin():v.pause();
