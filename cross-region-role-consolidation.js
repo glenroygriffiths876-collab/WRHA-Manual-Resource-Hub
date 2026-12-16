@@ -33,6 +33,7 @@ for(const r of all){
   item.source.push(source);
  }
  if(!item.authorities.includes(region))item.authorities.push(region);
+ if(scope==='rha')for(const source of src){if(regions.includes(source.authority)&&source.kind!=='secondary-recruitment-listing'&&!item.authorities.includes(source.authority))item.authorities.push(source.authority);}
  if(r.documentedResponsibilities&&!item.documentedResponsibilities)item.documentedResponsibilities=r.documentedResponsibilities;
  if(r.verifiedQualifications&&!item.verifiedQualifications)item.verifiedQualifications=r.verifiedQualifications;
  if(r.verifiedReportsTo&&!item.verifiedReportsTo)item.verifiedReportsTo=r.verifiedReportsTo;
