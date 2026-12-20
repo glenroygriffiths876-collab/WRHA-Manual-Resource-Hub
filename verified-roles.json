@@ -1513,5 +1513,23 @@
     "additionalSources": [
       "https://www.nerha.gov.jm/pdf/Re-Advert_-Dental_Nurses_-2025_JUN_11.pdf"
     ]
+  },
+  {
+    "title": "Enrolled Assistant Nurse 2",
+    "classification": "HTAC/EAN 2",
+    "gradeUnconfirmed": null,
+    "category": "Nursing & Maternal Care",
+    "icon": "🩺",
+    "authority": "NERHA",
+    "sourceUrl": "https://www.nerha.gov.jm/pdf/Advert_-_Enrolled_Assistant_Nurse_2__SABRH.pdf",
+    "sourceKind": "advertised",
+    "sourceDate": null,
+    "documentPage": 1,
+    "evidenceExcerpt": "Enrolled Assistant Nurse (HTAC/EAN 2), St. Ann’s Bay Regional Hospital; closing date 20 February 2026.",
+    "verificationTier": "B",
+    "verificationMethod": "EXACT_TITLE_MATCH_IN_OFFICIAL_SOURCE",
+    "summary": "Assists with patient admissions, transfers, hygiene, mobility and feeding; observes vital signs, collects specimens, prepares equipment and provides assigned nursing treatments.",
+    "verifiedQualifications": "Diploma in Enrolled Assistant Nursing; Nursing Council of Jamaica registration; supervisory management certification; at least three years as Enrolled Assistant Nurse 1.",
+    "verifiedReportsTo": "Director, Nursing Services"
   }
 ]
